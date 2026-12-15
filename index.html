@@ -27,7 +27,7 @@
       --accent-soft: rgba(225, 29, 72, 0.14);
       --accent-border: rgba(225, 29, 72, 0.35);
       --nav-bg: rgba(17, 17, 20, 0.86);
-      --modal-backdrop: rgba(5, 5, 7, 0.78);
+      --modal-backdrop: rgba(5, 5, 7, 0.76);
       --qr-fg: #f4f4f5;
       --qr-bg: #111114;
       --spotify: #1db954;
@@ -52,7 +52,7 @@
       --accent-soft: rgba(228, 228, 231, 0.12);
       --accent-border: rgba(228, 228, 231, 0.28);
       --nav-bg: rgba(19, 19, 22, 0.88);
-      --modal-backdrop: rgba(5, 5, 7, 0.78);
+      --modal-backdrop: rgba(5, 5, 7, 0.76);
       --qr-fg: #f4f4f5;
       --qr-bg: #131316;
       --spotify: #1db954;
@@ -133,7 +133,7 @@
 
     .page-shell {
       width: 100%;
-      max-width: 1040px;
+      max-width: 1080px;
       margin: 0 auto;
       padding: 16px 14px 48px;
     }
@@ -147,7 +147,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 7px 10px 7px 14px;
+      padding: 8px 10px 8px 14px;
       margin-bottom: 18px;
       background: var(--nav-bg);
       border: 1px solid var(--border);
@@ -170,7 +170,7 @@
     .brand-dot {
       width: 8px;
       height: 8px;
-      border-radius: 50%;
+      border-radius: 999px;
       background: var(--accent);
       box-shadow: 0 0 10px var(--accent);
       flex-shrink: 0;
@@ -195,7 +195,7 @@
     .seg-btn {
       padding: 5px 9px;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 600;
       color: var(--text-muted);
       transition: background-color 150ms ease, color 150ms ease;
@@ -212,7 +212,7 @@
     .nav-icon-btn {
       width: 30px;
       height: 30px;
-      border-radius: 50%;
+      border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       display: inline-flex;
@@ -229,7 +229,7 @@
       background: var(--surface-hover);
     }
 
-    /* BENTO GRID */
+    /* GRID */
     .bento {
       display: grid;
       grid-template-columns: 1fr;
@@ -237,12 +237,14 @@
     }
 
     @media (min-width: 760px) {
-      .page-shell { padding: 20px 20px 56px; }
+      .page-shell { padding: 20px 18px 56px; }
       .bento { grid-template-columns: repeat(12, 1fr); gap: 16px; }
-      .col-12 { grid-column: span 12; }
-      .col-7 { grid-column: span 7; }
-      .col-6 { grid-column: span 6; }
-      .col-5 { grid-column: span 5; }
+      .span-hero { grid-column: span 12; }
+      .span-time { grid-column: span 5; }
+      .span-games { grid-column: span 7; }
+      .span-music { grid-column: span 7; }
+      .span-socials { grid-column: span 5; }
+      .span-server { grid-column: span 12; }
     }
 
     .card {
@@ -268,9 +270,14 @@
     .card-title {
       font-size: 15px;
       font-weight: 700;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 8px;
+    }
+
+    .card-title svg {
+      color: var(--text-muted);
+      flex-shrink: 0;
     }
 
     .pill-tag {
@@ -300,11 +307,11 @@
     }
 
     .avatar-frame {
-      width: 108px;
-      height: 108px;
-      border-radius: 26px;
+      width: 104px;
+      height: 104px;
+      border-radius: 22px;
       overflow: hidden;
-      border: 2px solid var(--accent-border);
+      border: 1px solid var(--border-hover);
       background: var(--surface-2);
       flex-shrink: 0;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
@@ -326,8 +333,8 @@
       display: flex;
       flex-wrap: wrap;
       align-items: baseline;
-      gap: 8px 12px;
-      margin-bottom: 8px;
+      gap: 6px 12px;
+      margin-bottom: 10px;
     }
 
     .hero-name {
@@ -345,16 +352,19 @@
       color: var(--text-muted);
       font-size: 15px;
       margin-bottom: 14px;
-      max-width: 640px;
+      max-width: 660px;
     }
 
-    .hero-bio strong { color: var(--text); font-weight: 600; }
+    .hero-bio strong {
+      color: var(--text);
+      font-weight: 600;
+    }
 
     .activity-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 13px;
+      padding: 7px 14px;
       border-radius: 999px;
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -364,8 +374,8 @@
     }
 
     .activity-dot {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 999px;
       background: var(--accent);
       box-shadow: 0 0 8px var(--accent);
@@ -421,9 +431,9 @@
       color: var(--accent);
     }
 
-    /* CLOCK */
+    /* TIME */
     .clock-value {
-      font-size: clamp(30px, 6vw, 38px);
+      font-size: clamp(32px, 6vw, 40px);
       font-weight: 700;
       line-height: 1.1;
       margin-bottom: 10px;
@@ -450,7 +460,7 @@
     .status-dot {
       width: 7px;
       height: 7px;
-      border-radius: 50%;
+      border-radius: 999px;
       background: #22c55e;
       box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
     }
@@ -549,7 +559,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-top: 2px;
+      margin-top: 3px;
     }
 
     .section-badge {
@@ -632,7 +642,10 @@
       transition: 150ms ease;
     }
 
-    .ctrl-btn:hover { background: var(--surface-hover); border-color: var(--border-hover); }
+    .ctrl-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-hover);
+    }
 
     .ctrl-btn.play {
       width: 38px;
@@ -644,14 +657,8 @@
 
     .ctrl-btn.play:hover { background: var(--accent-hover); }
 
-    .player-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
     .vol-slider {
-      width: 78px;
+      width: 82px;
       accent-color: var(--accent);
       cursor: pointer;
     }
@@ -664,10 +671,14 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text-muted);
+      flex-shrink: 0;
       transition: 150ms ease;
     }
 
-    .upload-btn:hover { color: var(--text); border-color: var(--border-hover); }
+    .upload-btn:hover {
+      color: var(--text);
+      border-color: var(--border-hover);
+    }
 
     .spotify-row {
       border-color: rgba(29, 185, 84, 0.28);
@@ -679,20 +690,25 @@
       background: var(--spotify-soft);
     }
 
-    /* DISCORD SERVER CARD */
-    .server-box {
-      padding: 14px;
-      border-radius: 16px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
+    /* SERVER CARD */
+    .server-layout {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .server-layout {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
     }
 
     .server-desc {
-      font-size: 13px;
+      font-size: 13.5px;
       color: var(--text-muted);
+      margin-top: 4px;
     }
 
     /* FOOTER */
@@ -857,8 +873,8 @@
     </header>
 
     <main class="bento">
-      <!-- HERO -->
-      <section class="card col-12">
+      <!-- 1. HERO -->
+      <section class="card span-hero">
         <div class="hero-wrap">
           <div class="avatar-frame">
             <img id="avatarImg" src="2279.jpg" alt="SupSpeedy" />
@@ -879,15 +895,16 @@
 
             <div class="hero-actions">
               <button class="btn-primary" id="copyDiscordHero">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="9" y="9" width="13" height="13" rx="2"></rect>
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.099.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"></path>
                 </svg>
                 <span data-i18n="copyDiscord">Скопировать ДС</span>
               </button>
 
               <button class="btn-secondary" id="respectBtn">
-                <span>❤</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
                 <span data-i18n="respectLabel">Респект</span>
                 <span class="font-mono" id="respectCount">42</span>
               </button>
@@ -896,10 +913,16 @@
         </div>
       </section>
 
-      <!-- TIME -->
-      <section class="card col-5">
+      <!-- 2. TIME -->
+      <section class="card span-time">
         <div class="card-head">
-          <h2 class="card-title" data-i18n="timeTitle">Моё время</h2>
+          <h2 class="card-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span data-i18n="timeTitle">Моё время</span>
+          </h2>
           <span class="pill-tag font-mono">UTC+3</span>
         </div>
         <div class="clock-value font-mono" id="liveClock">--:--:--</div>
@@ -907,13 +930,13 @@
           <span id="liveDate">...</span>
           <span class="status-chip">
             <span class="status-dot" id="statusDot"></span>
-            <span id="statusText">Онлайн</span>
+            <span id="statusText">На связи</span>
           </span>
         </div>
       </section>
 
-      <!-- GAMES -->
-      <section class="card col-7">
+      <!-- 3. GAMES -->
+      <section class="card span-games">
         <div class="card-head">
           <h2 class="card-title" data-i18n="gamesTitle">Игры</h2>
           <span class="pill-tag">PC</span>
@@ -929,15 +952,15 @@
           <div class="row-item">
             <div class="row-info">
               <div class="row-title">Roblox</div>
-              <div class="row-sub" data-i18n="rbxSub">Файты в TSB и забеги в Evade с друзьями</div>
+              <div class="row-sub" data-i18n="rbxSub">Файты и забеги с друзьями</div>
             </div>
             <span class="pill-tag">TSB / Evade</span>
           </div>
         </div>
       </section>
 
-      <!-- MUSIC -->
-      <section class="card col-7">
+      <!-- 4. MUSIC -->
+      <section class="card span-music">
         <div class="card-head">
           <h2 class="card-title" data-i18n="musicTitle">Музыка</h2>
           <span class="pill-tag">RU Rap / Synth</span>
@@ -949,7 +972,7 @@
               <div class="track-title" id="trackTitle">Crown of the Mid</div>
               <div class="track-sub">
                 <span class="section-badge" id="sectionBadge">Intro</span>
-                <span class="font-mono" id="trackTime">0:00 / 1:56</span>
+                <span class="font-mono" id="trackTime">0:00 / 1:51</span>
               </div>
             </div>
             <button class="upload-btn" id="uploadMp3Btn" data-i18n="uploadMp3">+ MP3</button>
@@ -986,9 +1009,7 @@
               </button>
             </div>
 
-            <div class="player-right">
-              <input class="vol-slider" id="volSlider" type="range" min="0" max="1" step="0.02" value="0.6" aria-label="Volume" />
-            </div>
+            <input class="vol-slider" id="volSlider" type="range" min="0" max="1" step="0.02" value="0.6" aria-label="Volume" />
           </div>
         </div>
 
@@ -1004,18 +1025,40 @@
         </a>
       </section>
 
-      <!-- SOCIALS + DISCORD -->
-      <section class="card col-5">
+      <!-- 5. SOCIALS -->
+      <section class="card span-socials">
         <div class="card-head">
           <h2 class="card-title" data-i18n="socialsTitle">Ссылки</h2>
           <span class="pill-tag font-mono">@SuperSpeedDeath</span>
         </div>
 
-        <div class="row-list" style="margin-bottom: 12px;">
+        <div class="row-list">
           <a class="row-item" href="https://youtube.com/@SuperSpeedDeath" target="_blank" rel="noopener">
             <div class="row-info">
               <div class="row-title">YouTube</div>
               <div class="row-sub font-mono">@SuperSpeedDeath</div>
+            </div>
+            <svg class="row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </a>
+
+          <a class="row-item" href="https://t.me/SuperSpeedDeath" target="_blank" rel="noopener">
+            <div class="row-info">
+              <div class="row-title">Telegram</div>
+              <div class="row-sub font-mono">@SuperSpeedDeath</div>
+            </div>
+            <svg class="row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </a>
+
+          <a class="row-item" href="https://steamcommunity.com/id/SuperSpeedDeath" target="_blank" rel="noopener">
+            <div class="row-info">
+              <div class="row-title">Steam</div>
+              <div class="row-sub font-mono">SuperSpeedDeath</div>
             </div>
             <svg class="row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <line x1="7" y1="17" x2="17" y2="7"></line>
@@ -1034,13 +1077,20 @@
             </svg>
           </button>
         </div>
+      </section>
 
-        <div class="server-box">
+      <!-- 6. DISCORD SERVER -->
+      <section class="card span-server">
+        <div class="card-head">
+          <h2 class="card-title" data-i18n="serverLabel">Дискорд-сервер</h2>
+          <span class="pill-tag">Voice / Chill</span>
+        </div>
+        <div class="server-layout">
           <div>
             <div class="row-title" data-i18n="serverTitle">Наш ДС с друзьями</div>
             <div class="server-desc" data-i18n="serverDesc">Основной сервер, где сидим в войсе, катаем и чиллим.</div>
           </div>
-          <button class="btn-secondary" id="copyDiscordServer" style="width:100%;" data-i18n="joinServer">Написать в ДС</button>
+          <button class="btn-primary" id="copyDiscordServer" data-i18n="joinServer">Зайти на сервер</button>
         </div>
       </section>
     </main>
@@ -1064,7 +1114,7 @@
       </div>
       <div class="qr-wrap" id="qrBox"></div>
       <div class="modal-url font-mono">https://superspeeddeath.github.io/</div>
-      <button class="btn-primary" id="copySiteUrlBtn" style="width:100%;" data-i18n="copyBtn">Копировать ссылку</button>
+      <button class="btn-primary" id="copySiteUrlBtn" style="width:100%;" data-i18n="copyBtn">Копировать</button>
     </div>
   </div>
 
@@ -1072,7 +1122,8 @@
   <div class="toast" id="toastText"></div>
 
   <script>
-    const RAW_BASE = 'https://raw.githubusercontent.com/SuperSpeedDeath/superspeeddeath.github.io/main/';
+    const REPO_USER = 'SuperSpeedDeath';
+    const REPO_NAME = 'superspeeddeath.github.io';
     const SITE_URL = 'https://superspeeddeath.github.io/';
     const THEMES = ['crimson', 'dark', 'light'];
 
@@ -1094,19 +1145,20 @@
         timeTitle: 'Моё время',
         gamesTitle: 'Игры',
         csSub: 'Катки в пати и клатчи',
-        rbxSub: 'Файты в TSB и забеги в Evade с друзьями',
+        rbxSub: 'Файты и забеги с друзьями',
         musicTitle: 'Музыка',
         uploadMp3: '+ MP3',
         openSpotify: 'Открыть в Spotify',
         socialsTitle: 'Ссылки',
+        serverLabel: 'Дискорд-сервер',
         serverTitle: 'Наш ДС с друзьями',
         serverDesc: 'Основной сервер, где сидим в войсе, катаем и чиллим.',
-        joinServer: 'Написать в ДС',
+        joinServer: 'Зайти на сервер',
         hintPlay: 'музыка',
         hintTheme: 'тема',
         hintLang: 'язык',
         shareModalTitle: 'Поделиться профилем',
-        copyBtn: 'Копировать ссылку',
+        copyBtn: 'Копировать',
         toastDiscord: 'Ник superspeeddeath скопирован',
         toastUrl: 'Ссылка на сайт скопирована',
         toastRespect: 'Респект засчитан!',
@@ -1126,11 +1178,12 @@
         timeTitle: 'My time',
         gamesTitle: 'Games',
         csSub: 'Party matches & clutches',
-        rbxSub: 'TSB fights & Evade runs with friends',
+        rbxSub: 'Fights & runs with friends',
         musicTitle: 'Music',
         uploadMp3: '+ MP3',
         openSpotify: 'Open in Spotify',
         socialsTitle: 'Links',
+        serverLabel: 'Discord Server',
         serverTitle: 'Our Discord Server',
         serverDesc: 'Main server where we hang out in voice, game and chill.',
         joinServer: 'Copy Discord Nick',
@@ -1138,7 +1191,7 @@
         hintTheme: 'theme',
         hintLang: 'lang',
         shareModalTitle: 'Share Profile',
-        copyBtn: 'Copy link',
+        copyBtn: 'Copy',
         toastDiscord: 'Copied: superspeeddeath',
         toastUrl: 'Site URL copied',
         toastRespect: 'Respect counted!',
@@ -1181,35 +1234,51 @@
 
     function copyText(text, msg) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(msg))
+          .catch(() => fallbackCopy(text, msg));
       } else {
         fallbackCopy(text, msg);
       }
     }
 
+    function getAvatarCandidates(file) {
+      const v = '?v=' + Date.now();
+      const jsdelivr = `https://cdn.jsdelivr.net/gh/${REPO_USER}/${REPO_NAME}@main/`;
+      const raw = `https://raw.githubusercontent.com/${REPO_USER}/${REPO_NAME}/main/`;
+      const list = [
+        './' + file + v,
+        jsdelivr + file,
+        raw + file + v
+      ];
+      if (file !== '2410.jpg') {
+        list.push('./2410.jpg' + v, jsdelivr + '2410.jpg', raw + '2410.jpg' + v);
+      }
+      list.push(FALLBACK_SVG);
+      return list;
+    }
+
     function loadAvatar(theme) {
       const token = ++avatarLoadToken;
       const primary = theme === 'crimson' ? '2279.jpg' : '2410.jpg';
-      const bust = '?v=' + Date.now();
-      const candidates = [
-        primary + bust,
-        RAW_BASE + primary + bust
-      ];
-      if (primary !== '2410.jpg') {
-        candidates.push('2410.jpg' + bust);
-        candidates.push(RAW_BASE + '2410.jpg' + bust);
-      }
-      candidates.push(FALLBACK_SVG);
-
+      const candidates = getAvatarCandidates(primary);
       let idx = 0;
-      avatarImg.onerror = () => {
+
+      function tryNext() {
         if (token !== avatarLoadToken) return;
         idx++;
         if (idx < candidates.length) {
           avatarImg.src = candidates[idx];
         } else {
           avatarImg.onerror = null;
+          avatarImg.onload = null;
         }
+      }
+
+      avatarImg.onerror = tryNext;
+      avatarImg.onload = () => {
+        if (token !== avatarLoadToken) return;
+        if (avatarImg.naturalWidth === 0) tryNext();
       };
       avatarImg.src = candidates[0];
     }
@@ -1270,7 +1339,7 @@
       document.getElementById('statusText').textContent = isNight ? dict.statusNight : dict.statusDay;
     }
 
-    // COPY ACTIONS
+    // DISCORD COPY BUTTONS
     ['copyDiscordHero', 'copyDiscordSocial', 'copyDiscordServer'].forEach(id => {
       document.getElementById(id).addEventListener('click', () => {
         copyText('superspeeddeath', I18N[currentLang].toastDiscord);
