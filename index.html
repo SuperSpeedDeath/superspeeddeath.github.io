@@ -4,11 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SupSpeedy — @SuperSpeedDeath</title>
-
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root,
     [data-theme="crimson"] {
@@ -18,8 +16,6 @@
       --surface-hover: #212127;
       --border: #242429;
       --border-hover: #36363f;
-      --top-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-      --card-shadow: 0 10px 28px rgba(0, 0, 0, 0.34);
       --text: #f4f4f5;
       --text-muted: #a1a1aa;
       --text-subtle: #71717a;
@@ -27,13 +23,9 @@
       --accent-hover: #ff2a55;
       --accent-text: #ffffff;
       --accent-soft: rgba(225, 29, 72, 0.14);
-      --accent-border: rgba(225, 29, 72, 0.32);
-      --nav-bg: rgba(17, 17, 20, 0.86);
-      --modal-backdrop: rgba(5, 5, 7, 0.76);
-      --qr-fg: #f4f4f5;
-      --qr-bg: #111114;
-      --spotify: #1db954;
-      --spotify-soft: rgba(29, 185, 84, 0.14);
+      --accent-border: rgba(225, 29, 72, 0.35);
+      --nav-bg: rgba(17, 17, 20, 0.85);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
     }
 
     [data-theme="dark"] {
@@ -43,33 +35,25 @@
       --surface-hover: #25252b;
       --border: #26262c;
       --border-hover: #3c3c45;
-      --top-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-      --card-shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
       --text: #f4f4f5;
       --text-muted: #a1a1aa;
       --text-subtle: #71717a;
       --accent: #e4e4e7;
       --accent-hover: #ffffff;
       --accent-text: #09090b;
-      --accent-soft: rgba(228, 228, 231, 0.12);
-      --accent-border: rgba(228, 228, 231, 0.28);
-      --nav-bg: rgba(19, 19, 22, 0.88);
-      --modal-backdrop: rgba(5, 5, 7, 0.76);
-      --qr-fg: #f4f4f5;
-      --qr-bg: #131316;
-      --spotify: #1db954;
-      --spotify-soft: rgba(29, 185, 84, 0.14);
+      --accent-soft: rgba(228, 228, 231, 0.1);
+      --accent-border: rgba(228, 228, 231, 0.25);
+      --nav-bg: rgba(19, 19, 22, 0.85);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
     }
 
     [data-theme="light"] {
       --bg: #f4f4f5;
       --surface: #ffffff;
       --surface-2: #f4f4f6;
-      --surface-hover: #eaeaee;
+      --surface-hover: #eaeaea;
       --border: #e4e4e7;
       --border-hover: #d4d4d8;
-      --top-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9);
-      --card-shadow: 0 4px 18px rgba(9, 9, 11, 0.05);
       --text: #09090b;
       --text-muted: #52525b;
       --text-subtle: #71717a;
@@ -77,313 +61,622 @@
       --accent-hover: #b91c1c;
       --accent-text: #ffffff;
       --accent-soft: rgba(220, 38, 38, 0.1);
-      --accent-border: rgba(220, 38, 38, 0.26);
-      --nav-bg: rgba(255, 255, 255, 0.88);
-      --modal-backdrop: rgba(9, 9, 11, 0.44);
-      --qr-fg: #09090b;
-      --qr-bg: #ffffff;
-      --spotify: #16a34a;
-      --spotify-soft: rgba(22, 163, 74, 0.12);
+      --accent-border: rgba(220, 38, 38, 0.28);
+      --nav-bg: rgba(255, 255, 255, 0.85);
+      --shadow: 0 6px 20px rgba(9, 9, 11, 0.08);
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html { scroll-behavior: smooth; }
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       margin: 0;
       min-height: 100vh;
-      background-color: var(--bg);
+      background: var(--bg);
       color: var(--text);
       font-family: 'Golos Text', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 15px;
       line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-      transition: background-color 220ms ease, color 220ms ease;
-      overflow-x: hidden;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
     h1, h2, h3 {
-      font-family: 'Unbounded', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Unbounded', sans-serif;
       margin: 0;
       letter-spacing: -0.02em;
     }
 
     p { margin: 0; }
     a { color: inherit; text-decoration: none; }
-    button {
-      font-family: inherit;
-      color: inherit;
-      background: none;
-      border: none;
-      padding: 0;
-      cursor: pointer;
-    }
+    button { font-family: inherit; color: inherit; background: none; border: none; padding: 0; cursor: pointer; }
+    .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
 
-    .font-mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
-    .tabular-nums { font-variant-numeric: tabular-nums; }
-    ::selection { background: var(--accent); color: var(--accent-text); }
-
-    .page-shell {
-      width: 100%;
-      max-width: 1080px;
+    .wrap {
+      max-width: 960px;
       margin: 0 auto;
-      padding: 20px 18px 48px;
+      padding: 16px 16px 48px;
     }
 
-    .top-bar {
+    /* TOP BAR */
+    .topbar {
       position: sticky;
-      top: 14px;
-      z-index: 40;
+      top: 12px;
+      z-index: 50;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 8px 10px 8px 16px;
+      gap: 8px;
+      padding: 8px 12px;
       margin-bottom: 18px;
       background: var(--nav-bg);
       border: 1px solid var(--border);
       border-radius: 999px;
-      box-shadow: var(--top-highlight), var(--card-shadow);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
+      overflow-x: auto;
     }
 
-    .brand-mark {
-      display: inline-flex;
+    .brand {
+      display: flex;
       align-items: center;
-      gap: 9px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .brand-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background: var(--accent);
+      gap: 7px;
+      font-family: 'Unbounded', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      padding-left: 4px;
       flex-shrink: 0;
     }
 
-    .top-controls {
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      flex-shrink: 0;
+    }
+
+    .controls {
       display: flex;
       align-items: center;
       gap: 6px;
       flex-shrink: 0;
     }
 
-    .segmented {
-      display: inline-flex;
-      align-items: center;
-      padding: 3px;
-      border-radius: 999px;
+    .pill-group {
+      display: flex;
       background: var(--surface-2);
       border: 1px solid var(--border);
-    }
-
-    .seg-btn {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--text-muted);
-      padding: 6px 11px;
       border-radius: 999px;
-      transition: background-color 180ms ease, color 180ms ease;
+      padding: 2px;
     }
 
-    .seg-btn:hover { color: var(--text); }
-    .seg-btn.active {
-      background: var(--surface);
-      color: var(--text);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
-    }
-
-    .lang-btn {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
+    .pill-btn {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
       font-weight: 600;
-      padding: 6px 9px;
-      border-radius: 999px;
       color: var(--text-muted);
-      white-space: nowrap;
+      transition: 0.15s;
     }
 
-    .lang-btn.active {
-      background: var(--surface);
+    .pill-btn.active {
+      background: var(--surface-hover);
       color: var(--text);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
     }
 
-    .share-pill-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      height: 34px;
-      padding: 0 13px;
-      border-radius: 999px;
-      background: var(--surface-2);
+    .icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
       border: 1px solid var(--border);
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--text);
-      transition: background-color 180ms ease, border-color 180ms ease, transform 140ms ease;
-    }
-
-    .share-pill-btn:hover { background: var(--surface-hover); border-color: var(--border-hover); }
-    .share-pill-btn:active { transform: scale(0.97); }
-
-    .bento-grid {
+      background: var(--surface-2);
       display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: 16px;
+      place-items: center;
+      color: var(--text-muted);
+      transition: 0.15s;
+    }
+    .icon-btn:hover { color: var(--text); border-color: var(--border-hover); }
+
+    /* GRID */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
     }
 
-    .bento-grid > * { min-width: 0; }
+    @media (min-width: 720px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .span-2 { grid-column: span 2; }
+    }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 24px;
-      box-shadow: var(--top-highlight), var(--card-shadow);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: background-color 220ms ease, border-color 220ms ease;
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: var(--shadow);
     }
 
-    .card:hover { border-color: var(--border-hover); }
-
-    .card-header {
+    /* HERO */
+    .hero-top {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .card-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
-    .card-badge {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      font-weight: 500;
-      color: var(--text-subtle);
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      padding: 4px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .badge-spotify {
-      background: var(--spotify-soft);
-      border-color: rgba(29, 185, 84, 0.28);
-      color: var(--spotify);
-    }
-
-    .span-hero { grid-column: span 8; }
-    .span-time { grid-column: span 4; }
-    .span-games { grid-column: span 6; }
-    .span-music { grid-column: span 6; }
-    .span-socials { grid-column: span 7; }
-    .span-server { grid-column: span 5; }
-    .span-player { grid-column: span 12; }
-
-    .hero-layout {
-      display: flex;
-      align-items: flex-start;
-      gap: 22px;
-      height: 100%;
+      gap: 16px;
+      margin-bottom: 16px;
     }
 
     .avatar-box {
-      position: relative;
-      width: 148px;
-      height: 148px;
+      width: 92px;
+      height: 92px;
       border-radius: 22px;
       overflow: hidden;
-      flex-shrink: 0;
+      border: 2px solid var(--accent-border);
       background: var(--surface-2);
-      border: 1px solid var(--border);
+      flex-shrink: 0;
     }
 
-    .avatar-img {
+    .avatar-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .hero-content {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .hero-title-row {
-      display: flex;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 6px;
-    }
-
     .hero-name {
-      font-size: clamp(24px, 3.2vw, 34px);
-      font-weight: 800;
-      line-height: 1.1;
-      color: var(--text);
+      font-size: clamp(22px, 5vw, 30px);
+      line-height: 1.15;
     }
 
     .hero-handle {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
-      color: var(--text-subtle);
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-top: 4px;
     }
 
     .hero-bio {
-      font-size: 14.5px;
       color: var(--text-muted);
-      line-height: 1.6;
-      max-width: 560px;
+      margin-bottom: 16px;
     }
+    .hero-bio strong { color: var(--text); }
 
-    .hero-bio strong {
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    .activity-pill {
+    .status-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      align-self: flex-start;
-      padding: 6px 12px;
+      padding: 7px 14px;
       border-radius: 999px;
       background: var(--surface-2);
       border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 44px;
+      padding: 0 18px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: 0.15s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-secondary:hover { background: var(--surface-hover); border-color: var(--border-hover); }
+    .btn-secondary.liked { border-color: var(--accent-border); background: var(--accent-soft); color: var(--accent); }
+
+    /* SECTION HEADERS */
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .card-title { font-size: 15px; font-weight: 700; }
+    .tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    /* CLOCK */
+    .clock-time {
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+    .clock-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* LIST ROWS */
+    .rows {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      transition: 0.15s;
+    }
+    a.row:hover, button.row:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
+    }
+
+    .row-title { font-weight: 600; font-size: 14px; }
+    .row-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .row-arrow { color: var(--text-subtle); font-size: 16px; flex-shrink: 0; }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translate(-50%, 24px);
+      opacity: 0;
+      pointer-events: none;
+      background: var(--surface);
+      border: 1px solid var(--accent-border);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      transition: 0.2s ease;
+      z-index: 100;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    footer {
+      text-align: center;
+      color: var(--text-subtle);
+      font-size: 12px;
+      margin-top: 22px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand"><span class="dot"></span> sup</div>
+      <div class="controls">
+        <div class="pill-group">
+          <button class="pill-btn active" data-theme-btn="crimson">Crimson</button>
+          <button class="pill-btn" data-theme-btn="dark">Dark</button>
+          <button class="pill-btn" data-theme-btn="light">Light</button>
+        </div>
+        <div class="pill-group">
+          <button class="pill-btn active" data-lang-btn="ru">RU</button>
+          <button class="pill-btn" data-lang-btn="en">EN</button>
+        </div>
+        <button class="icon-btn" id="shareBtn" title="Поделиться ссылкой">↗</button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <!-- HERO -->
+      <section class="card span-2">
+        <div class="hero-top">
+          <div class="avatar-box">
+            <img id="avatarImg" src="2279.jpg" alt="SupSpeedy" />
+          </div>
+          <div>
+            <h1 class="hero-name">SupSpeedy</h1>
+            <div class="hero-handle mono">@SuperSpeedDeath</div>
+          </div>
+        </div>
+
+        <p class="hero-bio" id="bioText"></p>
+
+        <div class="status-pill">
+          <span class="dot"></span>
+          <span data-i18n="status">Играю на ПК с друзьями в ДС</span>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" id="copyDsBtn" data-i18n="copyDs">Скопировать ДС</button>
+          <button class="btn btn-secondary" id="respectBtn">
+            ❤ <span data-i18n="respect">Респект</span> <span class="mono" id="respectCount">42</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- TIME -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title" data-i18n="timeTitle">Моё время</h2>
+          <span class="tag mono">UTC+3</span>
+        </div>
+        <div class="clock-time mono" id="clockTime">--:--:--</div>
+        <div class="clock-meta">
+          <span class="dot" id="clockDot"></span>
+          <span id="clockDate">...</span>
+        </div>
+      </section>
+
+      <!-- GAMES -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title" data-i18n="gamesTitle">Игры</h2>
+          <span class="tag">PC</span>
+        </div>
+        <div class="rows">
+          <div class="row">
+            <div>
+              <div class="row-title">Counter-Strike 2</div>
+              <div class="row-sub" data-i18n="csSub">Катки в пати и клатчи</div>
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <div class="row-title">Roblox</div>
+              <div class="row-sub" data-i18n="rbxSub">TSB, Evade и зарубы с друзьями</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MUSIC -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title" data-i18n="musicTitle">Музыка</h2>
+          <span class="tag">RU Rap</span>
+        </div>
+        <div class="rows">
+          <div class="row">
+            <div>
+              <div class="row-title">мэдкид, вилиан, токсис, каи ангел</div>
+              <div class="row-sub" data-i18n="musicSub">Вечерний вайб на репите</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SOCIALS -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title" data-i18n="socialsTitle">Ссылки</h2>
+          <span class="tag">@SuperSpeedDeath</span>
+        </div>
+        <div class="rows">
+          <a class="row" href="https://youtube.com/@SuperSpeedDeath" target="_blank" rel="noopener">
+            <div>
+              <div class="row-title">YouTube</div>
+              <div class="row-sub mono">@SuperSpeedDeath</div>
+            </div>
+            <span class="row-arrow">↗</span>
+          </a>
+          <button class="row" id="copyDsRow" style="text-align:left;width:100%;">
+            <div>
+              <div class="row-title">Discord</div>
+              <div class="row-sub mono">superspeeddeath</div>
+            </div>
+            <span class="row-arrow">⧉</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="mono">SupSpeedy • superspeeddeath.github.io</footer>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const RAW_BASE = 'https://raw.githubusercontent.com/SuperSpeedDeath/superspeeddeath.github.io/main/';
+    const AVATARS = {
+      crimson: '2279.jpg',
+      dark: '2410.jpg',
+      light: '2410.jpg'
+    };
+
+    const I18N = {
+      ru: {
+        bio: '<strong>SupSpeedy</strong> — пацан, который вечно пропадает с друзьями в войсе Дискорда, разносит в CS 2 и Roblox и не представляет вечер без плотного плейлиста. Без пафоса, чисто свой вайб.',
+        status: 'Играю на ПК с друзьями в ДС',
+        copyDs: 'Скопировать ДС',
+        respect: 'Респект',
+        timeTitle: 'Моё время',
+        gamesTitle: 'Игры',
+        csSub: 'Катки в пати и клатчи',
+        rbxSub: 'TSB, Evade и зарубы с друзьями',
+        musicTitle: 'Музыка',
+        musicSub: 'Вечерний вайб на репите',
+        socialsTitle: 'Ссылки',
+        toastDs: 'Ник superspeeddeath скопирован',
+        toastLink: 'Ссылка на сайт скопирована',
+        toastRespect: 'Респект засчитан!',
+        days: ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'],
+        months: ['Янв.', 'Фев.', 'Мар.', 'Апр.', 'Май', 'Июн.', 'Июл.', 'Авг.', 'Сен.', 'Окт.', 'Ноя.', 'Дек.']
+      },
+      en: {
+        bio: '<strong>SupSpeedy</strong> — always chilling in Discord voice with friends, grinding CS 2 and Roblox, never spending an evening without a heavy playlist. No flex, just pure vibe.',
+        status: 'Playing on PC with friends in VC',
+        copyDs: 'Copy Discord',
+        respect: 'Respect',
+        timeTitle: 'My time',
+        gamesTitle: 'Games',
+        csSub: 'Party matches & clutches',
+        rbxSub: 'TSB, Evade & fights with friends',
+        musicTitle: 'Music',
+        musicSub: 'Late-night playlist on repeat',
+        socialsTitle: 'Links',
+        toastDs: 'Copied: superspeeddeath',
+        toastLink: 'Site link copied',
+        toastRespect: 'Respect counted!',
+        days: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+        months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+      }
+    };
+
+    let currentTheme = 'crimson';
+    let currentLang = 'ru';
+    let toastTimer = null;
+    let respected = false;
+    let respectNum = 42;
+
+    const avatarImg = document.getElementById('avatarImg');
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function copyText(text, msg) {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+      } else {
+        fallbackCopy(text, msg);
+      }
+    }
+
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(msg);
+    }
+
+    function loadAvatar(theme) {
+      const file = AVATARS[theme] || '2410.jpg';
+      const bust = '?v=' + Date.now();
+      let step = 0;
+
+      avatarImg.onerror = () => {
+        step++;
+        if (step === 1) {
+          // Если GitHub Pages тупит с кэшем, тянем напрямую с raw
+          avatarImg.src = RAW_BASE + file + bust;
+        } else if (step === 2 && file !== '2410.jpg') {
+          // Если сам файл 2279.jpg битый — страхуемся через 2410.jpg
+          avatarImg.src = '2410.jpg' + bust;
+        } else {
+          avatarImg.onerror = null;
+        }
+      };
+
+      avatarImg.src = file + bust;
+    }
+
+    function applyTheme(theme) {
+      currentTheme = ['crimson', 'dark', 'light'].includes(theme) ? theme : 'crimson';
+      document.documentElement.setAttribute('data-theme', currentTheme);
+      document.querySelectorAll('[data-theme-btn]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.themeBtn === currentTheme);
+      });
+      loadAvatar(currentTheme);
+    }
+
+    function applyLang(lang) {
+      currentLang = lang === 'en' ? 'en' : 'ru';
+      document.documentElement.lang = currentLang;
+      const d = I18N[currentLang];
+      document.getElementById('bioText').innerHTML = d.bio;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (d[key]) el.textContent = d[key];
+      });
+      document.querySelectorAll('[data-lang-btn]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.langBtn === currentLang);
+      });
+      updateClock();
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const utc = now.getTime() + now.getTimezoneOffset() * 60000;
+      const msk = new Date(utc + 3 * 3600000);
+      const pad = n => String(n).padStart(2, '0');
+      document.getElementById('clockTime').textContent =
+        `${pad(msk.getHours())}:${pad(msk.getMinutes())}:${pad(msk.getSeconds())}`;
+      const d = I18N[currentLang];
+      document.getElementById('clockDate').textContent =
+        `${d.days[msk.getDay()]}, ${msk.getDate()} ${d.months[msk.getMonth()]}`;
+    }
+
+    document.querySelectorAll('[data-theme-btn]').forEach(btn => {
+      btn.addEventListener('click', () => applyTheme(btn.dataset.themeBtn));
+    });
+
+    document.querySelectorAll('[data-lang-btn]').forEach(btn => {
+      btn.addEventListener('click', () => applyLang(btn.dataset.langBtn));
+    });
+
+    document.getElementById('copyDsBtn').addEventListener('click', () => {
+      copyText('superspeeddeath', I18N[currentLang].toastDs);
+    });
+    document.getElementById('copyDsRow').addEventListener('click', () => {
+      copyText('superspeeddeath', I18N[currentLang].toastDs);
+    });
+    document.getElementById('shareBtn').addEventListener('click', () => {
+      copyText('https://superspeeddeath.github.io/', I18N[currentLang].toastLink);
+    });
+
+    const respectBtn = document.getElementById('respectBtn');
+    respectBtn.addEventListener('click', () => {
+      respected = !respected;
+      respectNum += respected ? 1 : -1;
+      document.getElementById('respectCount').textContent = respectNum;
+      respectBtn.classList.toggle('liked', respected);
+      if (respected) showToast(I18N[currentLang].toastRespect);
+    });
+
+    applyTheme('crimson');
+    applyLang('ru');
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
+-border);
       font-size: 12.5px;
       font-weight: 500;
       color: var(--text);
