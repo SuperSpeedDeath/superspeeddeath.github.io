@@ -1560,7 +1560,7 @@
       });
 
       // Прямая привязка файлов из корня репозитория без localStorage
-      avatarImg.src = currentTheme === 'crimson' ? '2279.jpg' : '2410.jpg';
+      avatarImg.src = (currentTheme === 'crimson' ? '2279.jpg' : '2410.jpg') + '?v=' + Date.now();
 
       if (notify) {
         const label = currentTheme.charAt(0).toUpperCase() + currentTheme.slice(1);
