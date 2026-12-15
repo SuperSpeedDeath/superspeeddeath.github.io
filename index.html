@@ -1911,59 +1911,89 @@
       }
 
       /* ========================================================================
-         3. SMART AVATAR SYSTEM (2279.jpg / 2410.jpg + CACHE BUST + FALLBACK)
+         3. SMART AVATAR SYSTEM (2279.jpg / 2410.jpg + CACHE BUST + AUTO-FIND)
          ======================================================================== */
       const avatarImg = $('avatar-img');
       const avatarFallback = $('avatar-fallback');
       const avatarDropzone = $('avatar-dropzone');
       const avatarFileInput = $('avatar-file-input');
+      const sessionAvatars = {};
       let avatarLoadToken = 0;
 
+      try {
+        localStorage.removeItem('ss_avatar_crimson');
+        localStorage.removeItem('ss_avatar_dark');
+      } catch (_) {}
+
       function getAvatarSlot(theme) {
-        return theme === 'crimson' ? 'ss_avatar_crimson' : 'ss_avatar_dark';
+        return theme === 'crimson' ? 'crimson' : 'dark';
+      }
+
+      function showAvatarFallback() {
+        if (avatarImg) avatarImg.classList.add('hidden');
+        if (avatarFallback) avatarFallback.classList.remove('hidden');
       }
 
       function updateAvatar(theme) {
         if (!avatarImg || !avatarFallback) return;
         const token = ++avatarLoadToken;
         const slot = getAvatarSlot(theme);
+
+        if (sessionAvatars[slot]) {
+          avatarImg.onerror = () => {
+            if (token === avatarLoadToken) showAvatarFallback();
+          };
+          avatarImg.onload = () => {
+            if (token !== avatarLoadToken) return;
+            avatarImg.classList.remove('hidden');
+            avatarFallback.classList.add('hidden');
+          };
+          avatarImg.classList.remove('hidden');
+          avatarFallback.classList.add('hidden');
+          avatarImg.src = sessionAvatars[slot];
+          return;
+        }
+
         const file = theme === 'crimson' ? '2279.jpg' : '2410.jpg';
+        const stem = theme === 'crimson' ? '2279' : '2410';
         const bust = '?v=' + Date.now();
-
-        let saved = null;
-        try {
-          const raw = localStorage.getItem(slot);
-          if (raw && raw.startsWith('data:image/')) {
-            saved = raw;
-          } else if (raw) {
-            localStorage.removeItem(slot);
-          }
-        } catch (_) {}
-
-        const sources = [];
-        if (saved) sources.push(saved);
-        sources.push(
+        const sources = [
           './' + file + bust,
           'https://raw.githubusercontent.com/SuperSpeedDeath/superspeeddeath.github.io/main/' + file + bust,
           'https://cdn.jsdelivr.net/gh/SuperSpeedDeath/superspeeddeath.github.io@main/' + file
-        );
+        ];
 
         let idx = 0;
+        let triedApi = false;
 
         function tryNext() {
           if (token !== avatarLoadToken) return;
-          if (idx === 0 && saved) {
-            try { localStorage.removeItem(slot); } catch (_) {}
-          }
           idx++;
           if (idx < sources.length) {
             avatarImg.src = sources[idx];
-          } else {
-            avatarImg.onerror = null;
-            avatarImg.onload = null;
-            avatarImg.classList.add('hidden');
-            avatarFallback.classList.remove('hidden');
+            return;
           }
+          if (!triedApi) {
+            triedApi = true;
+            fetch('https://api.github.com/repos/SuperSpeedDeath/superspeeddeath.github.io/contents/')
+              .then((r) => (r.ok ? r.json() : []))
+              .then((files) => {
+                if (token !== avatarLoadToken) return;
+                const match = Array.isArray(files) && files.find((f) => f && f.name && f.name.includes(stem));
+                if (match && match.download_url) {
+                  avatarImg.src = match.download_url + bust;
+                } else {
+                  showAvatarFallback();
+                }
+              })
+              .catch(() => {
+                if (token === avatarLoadToken) showAvatarFallback();
+              });
+            return;
+          }
+          avatarImg.onerror = null;
+          avatarImg.onload = null;
+          showAvatarFallback();
         }
 
         avatarImg.onerror = tryNext;
@@ -1986,20 +2016,8 @@
         if (!file || !file.type.startsWith('image/')) return;
         const reader = new FileReader();
         reader.onload = () => {
-          const dataUrl = reader.result;
-          try { localStorage.setItem(getAvatarSlot(currentTheme), dataUrl); } catch (_) {}
-          if (avatarImg && avatarFallback) {
-            avatarLoadToken++;
-            avatarImg.onerror = () => {
-              avatarImg.classList.add('hidden');
-              avatarFallback.classList.remove('hidden');
-            };
-            avatarImg.onload = () => {
-              avatarImg.classList.remove('hidden');
-              avatarFallback.classList.add('hidden');
-            };
-            avatarImg.src = dataUrl;
-          }
+          sessionAvatars[getAvatarSlot(currentTheme)] = reader.result;
+          updateAvatar(currentTheme);
           showToast(t('toastAvatar'));
         };
         reader.readAsDataURL(file);
