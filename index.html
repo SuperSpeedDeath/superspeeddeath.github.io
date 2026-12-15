@@ -5,15 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SupSpeedy — @SuperSpeedDeath</title>
 
-  <!-- Google Fonts: Unbounded, Golos Text, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <style>
-    /* ==========================================================================
-       1. DESIGN TOKENS & 3 THEMES (CRIMSON, DARK, LIGHT)
-       ========================================================================== */
     :root,
     [data-theme="crimson"] {
       --bg: #09090b;
@@ -58,7 +54,7 @@
       --accent-soft: rgba(228, 228, 231, 0.12);
       --accent-border: rgba(228, 228, 231, 0.28);
       --nav-bg: rgba(19, 19, 22, 0.88);
-      --modal-backdrop: rgba(5, 5, 7, 0.78);
+      --modal-backdrop: rgba(5, 5, 7, 0.76);
       --qr-fg: #f4f4f5;
       --qr-bg: #131316;
       --spotify: #1db954;
@@ -72,7 +68,7 @@
       --surface-hover: #eaeaee;
       --border: #e4e4e7;
       --border-hover: #d4d4d8;
-      --top-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      --top-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9);
       --card-shadow: 0 4px 18px rgba(9, 9, 11, 0.05);
       --text: #09090b;
       --text-muted: #52525b;
@@ -90,28 +86,22 @@
       --spotify-soft: rgba(22, 163, 74, 0.12);
     }
 
-    /* ==========================================================================
-       2. BASE RESET & TYPOGRAPHY
-       ========================================================================== */
     *, *::before, *::after {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
       min-height: 100vh;
       background-color: var(--bg);
       color: var(--text);
-      font-family: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-family: 'Golos Text', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 15px;
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
       transition: background-color 220ms ease, color 220ms ease;
       overflow-x: hidden;
     }
@@ -133,22 +123,10 @@
       cursor: pointer;
     }
 
-    .font-mono {
-      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
+    .font-mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    ::selection { background: var(--accent); color: var(--accent-text); }
 
-    .tabular-nums {
-      font-variant-numeric: tabular-nums;
-    }
-
-    ::selection {
-      background: var(--accent);
-      color: var(--accent-text);
-    }
-
-    /* ==========================================================================
-       3. PAGE SHELL & TOP BAR
-       ========================================================================== */
     .page-shell {
       width: 100%;
       max-width: 1080px;
@@ -172,7 +150,6 @@
       box-shadow: var(--top-highlight), var(--card-shadow);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      transition: background-color 220ms ease, border-color 220ms ease;
     }
 
     .brand-mark {
@@ -221,14 +198,11 @@
       transition: background-color 180ms ease, color 180ms ease;
     }
 
-    .seg-btn:hover {
-      color: var(--text);
-    }
-
+    .seg-btn:hover { color: var(--text); }
     .seg-btn.active {
       background: var(--surface);
       color: var(--text);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18), inset 0 0 0 1px var(--border);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
     }
 
     .lang-btn {
@@ -236,6 +210,15 @@
       font-size: 11px;
       font-weight: 600;
       padding: 6px 9px;
+      border-radius: 999px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .lang-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
     }
 
     .share-pill-btn {
@@ -248,44 +231,36 @@
       border-radius: 999px;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      color: var(--text);
       font-size: 12px;
-      font-weight: 600;
-      transition: background-color 180ms ease, border-color 180ms ease, transform 150ms ease;
+      font-weight: 500;
+      color: var(--text);
+      transition: background-color 180ms ease, border-color 180ms ease, transform 140ms ease;
     }
 
-    .share-pill-btn:hover {
-      background: var(--surface-hover);
-      border-color: var(--border-hover);
-    }
+    .share-pill-btn:hover { background: var(--surface-hover); border-color: var(--border-hover); }
+    .share-pill-btn:active { transform: scale(0.97); }
 
-    .share-pill-btn:active {
-      transform: scale(0.97);
-    }
-
-    /* ==========================================================================
-       4. STRICT 12-COLUMN BENTO GRID
-       ========================================================================== */
     .bento-grid {
       display: grid;
       grid-template-columns: repeat(12, minmax(0, 1fr));
       gap: 16px;
     }
 
-    .bento-grid > * {
-      min-width: 0;
-    }
+    .bento-grid > * { min-width: 0; }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 24px;
-      box-shadow: var(--top-highlight), var(--card-shadow);
       padding: 24px;
+      box-shadow: var(--top-highlight), var(--card-shadow);
       display: flex;
       flex-direction: column;
-      transition: background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+      justify-content: space-between;
+      transition: background-color 220ms ease, border-color 220ms ease;
     }
+
+    .card:hover { border-color: var(--border-hover); }
 
     .card-header {
       display: flex;
@@ -295,35 +270,28 @@
       margin-bottom: 18px;
     }
 
-    .card-title-group {
+    .card-label {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
-      min-width: 0;
-    }
-
-    .card-title-icon {
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
       color: var(--text-muted);
-      flex-shrink: 0;
     }
 
-    .card-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .badge {
+    .card-badge {
       font-family: 'JetBrains Mono', monospace;
       font-size: 11px;
-      font-weight: 600;
-      padding: 4px 9px;
-      border-radius: 999px;
+      font-weight: 500;
+      color: var(--text-subtle);
       background: var(--surface-2);
       border: 1px solid var(--border);
-      color: var(--text-muted);
+      padding: 4px 10px;
+      border-radius: 999px;
       white-space: nowrap;
-      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .badge-spotify {
@@ -332,18 +300,14 @@
       color: var(--spotify);
     }
 
-    /* Desktop Grid Spans */
-    .span-hero    { grid-column: span 8; }
-    .span-time    { grid-column: span 4; }
-    .span-games   { grid-column: span 6; }
-    .span-music   { grid-column: span 6; }
+    .span-hero { grid-column: span 8; }
+    .span-time { grid-column: span 4; }
+    .span-games { grid-column: span 6; }
+    .span-music { grid-column: span 6; }
     .span-socials { grid-column: span 7; }
-    .span-server  { grid-column: span 5; }
-    .span-player  { grid-column: span 12; }
+    .span-server { grid-column: span 5; }
+    .span-player { grid-column: span 12; }
 
-    /* ==========================================================================
-       5. CARD 1: HERO PROFILE CARD (WITH SMART AVATAR)
-       ========================================================================== */
     .hero-layout {
       display: flex;
       align-items: flex-start;
@@ -357,20 +321,9 @@
       height: 148px;
       border-radius: 22px;
       overflow: hidden;
+      flex-shrink: 0;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      flex-shrink: 0;
-      cursor: pointer;
-      transition: border-color 180ms ease, transform 180ms ease;
-    }
-
-    .avatar-box:hover {
-      border-color: var(--border-hover);
-    }
-
-    .avatar-box.drag-over {
-      border-color: var(--accent);
-      transform: scale(1.02);
     }
 
     .avatar-img {
@@ -378,45 +331,6 @@
       height: 100%;
       object-fit: cover;
       display: block;
-    }
-
-    .avatar-img.hidden {
-      display: none;
-    }
-
-    .avatar-fallback {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .avatar-fallback.hidden {
-      display: none;
-    }
-
-    .avatar-overlay {
-      position: absolute;
-      inset: 0;
-      background: rgba(9, 9, 11, 0.72);
-      color: #f4f4f5;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      font-size: 11.5px;
-      font-weight: 500;
-      text-align: center;
-      padding: 8px;
-      opacity: 0;
-      transition: opacity 180ms ease;
-    }
-
-    .avatar-box:hover .avatar-overlay,
-    .avatar-box.drag-over .avatar-overlay {
-      opacity: 1;
     }
 
     .hero-content {
@@ -428,16 +342,17 @@
       gap: 14px;
     }
 
-    .hero-name-row {
+    .hero-title-row {
       display: flex;
       align-items: baseline;
       flex-wrap: wrap;
       gap: 10px;
+      margin-bottom: 6px;
     }
 
     .hero-name {
-      font-size: clamp(24px, 3vw, 34px);
-      font-weight: 700;
+      font-size: clamp(24px, 3.2vw, 34px);
+      font-weight: 800;
       line-height: 1.1;
       color: var(--text);
     }
@@ -445,14 +360,19 @@
     .hero-handle {
       font-family: 'JetBrains Mono', monospace;
       font-size: 13px;
-      font-weight: 500;
-      color: var(--text-muted);
+      color: var(--text-subtle);
     }
 
     .hero-bio {
       font-size: 14.5px;
-      line-height: 1.6;
       color: var(--text-muted);
+      line-height: 1.6;
+      max-width: 560px;
+    }
+
+    .hero-bio strong {
+      color: var(--text);
+      font-weight: 600;
     }
 
     .activity-pill {
@@ -492,7 +412,7 @@
       gap: 8px;
       height: 42px;
       padding: 0 18px;
-      border-radius: 13px;
+      border-radius: 12px;
       background: var(--accent);
       color: var(--accent-text);
       font-size: 13.5px;
@@ -500,13 +420,8 @@
       transition: background-color 180ms ease, transform 140ms ease;
     }
 
-    .btn-primary:hover {
-      background: var(--accent-hover);
-    }
-
-    .btn-primary:active {
-      transform: scale(0.98);
-    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-primary:active { transform: scale(0.98); }
 
     .btn-secondary {
       display: inline-flex;
@@ -515,210 +430,116 @@
       gap: 8px;
       height: 42px;
       padding: 0 16px;
-      border-radius: 13px;
+      border-radius: 12px;
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
       font-size: 13.5px;
-      font-weight: 600;
+      font-weight: 500;
       transition: background-color 180ms ease, border-color 180ms ease, transform 140ms ease;
     }
 
-    .btn-secondary:hover {
-      background: var(--surface-hover);
-      border-color: var(--border-hover);
-    }
-
-    .btn-secondary:active {
-      transform: scale(0.98);
-    }
-
+    .btn-secondary:hover { background: var(--surface-hover); border-color: var(--border-hover); }
+    .btn-secondary:active { transform: scale(0.98); }
     .btn-secondary.liked {
-      border-color: var(--accent-border);
       background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--text);
     }
 
-    .btn-secondary.liked .heart-icon {
-      color: var(--accent);
-      fill: var(--accent);
+    .time-main {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin: auto 0;
     }
 
-    .btn-secondary.pop {
-      transform: scale(1.06);
-    }
-
-    /* ==========================================================================
-       6. CARD 2: LOCAL TIME & VIBE (UTC+3, NO CITY/COUNTRY)
-       ========================================================================== */
-    .time-card {
-      justify-content: space-between;
-      gap: 18px;
-    }
-
-    .clock-display {
+    .clock-digits {
       font-family: 'Unbounded', sans-serif;
-      font-size: clamp(28px, 3vw, 38px);
+      font-size: clamp(28px, 3.2vw, 38px);
       font-weight: 700;
       line-height: 1.1;
       color: var(--text);
     }
 
-    .date-display {
-      margin-top: 6px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12.5px;
+    .clock-date {
+      font-size: 13px;
       color: var(--text-muted);
-      text-transform: capitalize;
     }
 
-    .status-pill {
+    .status-row {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      font-size: 13.5px;
-      font-weight: 500;
-      color: var(--text);
+      gap: 8px;
+      padding-top: 14px;
+      margin-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-muted);
     }
 
-    .breathing-dot {
+    .status-dot {
       width: 8px;
       height: 8px;
       border-radius: 999px;
-      background: var(--accent);
+      background: #22c55e;
       flex-shrink: 0;
-      animation: breathe 2.4s ease-in-out infinite;
     }
 
-    @keyframes breathe {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.82); }
-    }
+    .status-dot.night { background: #eab308; }
 
-    /* ==========================================================================
-       7. CARD 3: GAMES (STRICTLY CS 2 & ROBLOX)
-       ========================================================================== */
-    .games-list {
+    .item-stack {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      flex: 1;
-      justify-content: center;
     }
 
-    .game-tile {
+    .row-tile {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      padding: 14px 16px;
+      gap: 12px;
+      padding: 13px 15px;
       border-radius: 16px;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+      transition: background-color 180ms ease, border-color 180ms ease, transform 160ms ease;
     }
 
-    .game-tile:hover {
+    a.row-tile:hover {
       background: var(--surface-hover);
       border-color: var(--border-hover);
       transform: translateY(-1px);
     }
 
-    .game-left {
+    .row-left {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       min-width: 0;
     }
 
-    .game-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
+    .row-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
       background: var(--surface);
       border: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--text);
       flex-shrink: 0;
-    }
-
-    .game-name-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .game-name {
-      font-family: 'Unbounded', sans-serif;
-      font-size: 15px;
-      font-weight: 700;
       color: var(--text);
     }
 
-    .game-genre {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10.5px;
-      color: var(--text-subtle);
+    .row-icon.spotify-icon {
+      color: var(--spotify);
+      border-color: rgba(29, 185, 84, 0.25);
     }
 
-    .game-desc {
-      margin-top: 2px;
-      font-size: 13px;
-      color: var(--text-muted);
-    }
+    .row-info { min-width: 0; }
 
-    /* ==========================================================================
-       8. CARD 4: MUSIC / PLAYLIST (STRICTLY madk1d, Kai Angel, VILLIAN -> SPOTIFY)
-       ========================================================================== */
-    .artists-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      flex: 1;
-      justify-content: center;
-    }
-
-    .artist-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 13px 16px;
-      border-radius: 16px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
-    }
-
-    .artist-row:hover {
-      background: var(--surface-hover);
-      border-color: rgba(29, 185, 84, 0.36);
-      transform: translateY(-1px);
-    }
-
-    .artist-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .artist-num {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--text-subtle);
-      width: 20px;
-    }
-
-    .artist-name {
-      font-family: 'Unbounded', sans-serif;
+    .row-title {
       font-size: 14.5px;
       font-weight: 600;
       color: var(--text);
@@ -727,45 +548,40 @@
       text-overflow: ellipsis;
     }
 
-    .artist-right {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
+    .row-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .spotify-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 999px;
-      background: var(--border-hover);
-      transition: background-color 180ms ease;
-    }
-
-    .artist-row:hover .spotify-dot {
-      background: var(--spotify);
-    }
-
-    .arrow-icon {
+    .row-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
       color: var(--text-subtle);
-      transition: color 180ms ease, transform 180ms ease;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px 9px;
+      border-radius: 8px;
       flex-shrink: 0;
     }
 
-    .artist-row:hover .arrow-icon,
-    .social-tile:hover .arrow-icon {
+    .row-arrow {
+      color: var(--text-subtle);
+      flex-shrink: 0;
+      transition: transform 180ms ease, color 180ms ease;
+    }
+
+    a.row-tile:hover .row-arrow {
       color: var(--text);
       transform: translate(2px, -2px);
     }
 
-    /* ==========================================================================
-       9. CARD 5: SOCIALS & LINKS
-       ========================================================================== */
     .socials-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
-      flex: 1;
     }
 
     .social-tile {
@@ -779,7 +595,7 @@
       border: 1px solid var(--border);
       text-align: left;
       width: 100%;
-      transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+      transition: background-color 180ms ease, border-color 180ms ease, transform 160ms ease;
     }
 
     .social-tile:hover {
@@ -788,9 +604,7 @@
       transform: translateY(-1px);
     }
 
-    .social-tile.span-full {
-      grid-column: span 2;
-    }
+    .social-tile.span-full { grid-column: span 2; }
 
     .social-left {
       display: flex;
@@ -812,16 +626,8 @@
       flex-shrink: 0;
     }
 
-    .social-info {
-      min-width: 0;
-    }
-
-    .social-name {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text);
-    }
-
+    .social-info { min-width: 0; }
+    .social-name { font-size: 13.5px; font-weight: 600; color: var(--text); }
     .social-handle {
       font-family: 'JetBrains Mono', monospace;
       font-size: 11.5px;
@@ -831,38 +637,46 @@
       text-overflow: ellipsis;
     }
 
-    /* ==========================================================================
-       10. CARD 6: DISCORD SERVER CARD
-       ========================================================================== */
-    .server-card {
-      justify-content: space-between;
-      gap: 18px;
-      border-color: var(--accent-border);
+    .server-body {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: auto 0;
+    }
+
+    .server-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
     }
 
     .server-desc {
-      font-size: 14px;
-      line-height: 1.6;
+      font-size: 13.5px;
       color: var(--text-muted);
+      line-height: 1.55;
     }
 
-    .invite-chip {
-      display: inline-flex;
+    .server-footer {
+      display: flex;
       align-items: center;
-      gap: 6px;
-      margin-top: 12px;
-      padding: 6px 11px;
-      border-radius: 10px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .server-code {
       font-family: 'JetBrains Mono', monospace;
       font-size: 12px;
-      color: var(--text-muted);
+      color: var(--text-subtle);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 10px;
     }
 
-    /* ==========================================================================
-       11. CARD 7: FULL-WIDTH BACKGROUND MUSIC PLAYER
-       ========================================================================== */
     .player-layout {
       display: grid;
       grid-template-columns: auto minmax(0, 1fr) auto;
@@ -870,7 +684,7 @@
       gap: 20px;
     }
 
-    .transport-group {
+    .player-controls {
       display: flex;
       align-items: center;
       gap: 8px;
@@ -889,10 +703,7 @@
       transition: background-color 180ms ease, border-color 180ms ease, transform 140ms ease;
     }
 
-    .ctrl-btn:hover {
-      background: var(--surface-hover);
-      border-color: var(--border-hover);
-    }
+    .ctrl-btn:hover { background: var(--surface-hover); border-color: var(--border-hover); }
 
     .ctrl-btn.play-main {
       width: 46px;
@@ -902,13 +713,8 @@
       color: var(--accent-text);
     }
 
-    .ctrl-btn.play-main:hover {
-      background: var(--accent-hover);
-    }
-
-    .ctrl-btn:active {
-      transform: scale(0.95);
-    }
+    .ctrl-btn.play-main:hover { background: var(--accent-hover); }
+    .ctrl-btn:active { transform: scale(0.95); }
 
     .player-center {
       min-width: 0;
@@ -945,40 +751,29 @@
       font-family: 'JetBrains Mono', monospace;
       font-size: 10px;
       font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 999px;
+      padding: 2px 7px;
+      border-radius: 6px;
       background: var(--accent-soft);
       color: var(--accent);
+      border: 1px solid var(--accent-border);
+      text-transform: uppercase;
       flex-shrink: 0;
     }
 
-    .track-sub {
+    [data-theme="dark"] .section-pill { color: var(--text); }
+
+    .track-time {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
-      color: var(--text-subtle);
-      white-space: nowrap;
+      font-size: 12px;
+      color: var(--text-muted);
+      flex-shrink: 0;
     }
 
-    .progress-row {
+    .progress-bar-wrap {
+      position: relative;
+      height: 16px;
       display: flex;
       align-items: center;
-      gap: 10px;
-    }
-
-    .time-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      color: var(--text-subtle);
-      min-width: 34px;
-    }
-
-    .time-label.right {
-      text-align: right;
-    }
-
-    .progress-hit {
-      flex: 1;
-      padding: 6px 0;
       cursor: pointer;
     }
 
@@ -1002,37 +797,36 @@
     .player-right {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
 
-    .viz-box {
-      width: 120px;
-      height: 36px;
-      border-radius: 10px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      padding: 4px 8px;
+    .viz-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 24px;
+      padding: 0 4px;
+    }
+
+    .viz-bar {
+      width: 3px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: height 90ms ease;
+    }
+
+    .vol-wrap {
       display: flex;
       align-items: center;
-    }
-
-    #eq-canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .vol-group {
-      display: flex;
-      align-items: center;
-      gap: 7px;
+      gap: 8px;
       color: var(--text-muted);
     }
 
-    input[type="range"].vol-slider {
+    .vol-slider {
       -webkit-appearance: none;
       appearance: none;
-      width: 78px;
+      width: 74px;
       height: 4px;
       border-radius: 999px;
       background: var(--surface-2);
@@ -1041,49 +835,42 @@
       cursor: pointer;
     }
 
-    input[type="range"].vol-slider::-webkit-slider-thumb {
+    .vol-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
       width: 13px;
       height: 13px;
       border-radius: 999px;
       background: var(--text);
+      cursor: pointer;
     }
 
-    .mp3-btn {
+    .upload-mp3-btn {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       height: 34px;
-      padding: 0 11px;
-      border-radius: 999px;
+      padding: 0 12px;
+      border-radius: 10px;
       background: var(--surface-2);
       border: 1px solid var(--border);
       font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text);
-      cursor: pointer;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      transition: background-color 180ms ease, color 180ms ease;
       white-space: nowrap;
-      transition: background-color 180ms ease, border-color 180ms ease;
     }
 
-    .mp3-btn:hover {
-      background: var(--surface-hover);
-      border-color: var(--border-hover);
-    }
+    .upload-mp3-btn:hover { background: var(--surface-hover); color: var(--text); }
 
-    /* ==========================================================================
-       12. FOOTER, MODAL & TOAST
-       ========================================================================== */
     .site-footer {
-      margin-top: 24px;
-      padding: 0 6px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
+      margin-top: 22px;
+      padding: 0 6px;
       font-family: 'JetBrains Mono', monospace;
       font-size: 12px;
       color: var(--text-subtle);
@@ -1093,62 +880,41 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      flex-wrap: wrap;
     }
 
-    .kbd-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    kbd {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10.5px;
-      font-weight: 600;
+    .kbd {
+      display: inline-block;
       padding: 2px 6px;
       border-radius: 6px;
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text-muted);
+      font-size: 11px;
     }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 80;
+      z-index: 60;
       background: var(--modal-backdrop);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      display: flex;
+      display: none;
       align-items: center;
       justify-content: center;
       padding: 18px;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 200ms ease, visibility 200ms ease;
     }
 
-    .modal-backdrop.open {
-      opacity: 1;
-      visibility: visible;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal-card {
       width: 100%;
-      max-width: 340px;
+      max-width: 380px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 24px;
-      box-shadow: var(--top-highlight), 0 24px 48px rgba(0, 0, 0, 0.36);
-      padding: 22px;
-      text-align: center;
-      transform: translateY(8px) scale(0.98);
-      transition: transform 200ms ease;
-    }
-
-    .modal-backdrop.open .modal-card {
-      transform: translateY(0) scale(1);
+      padding: 24px;
+      box-shadow: var(--top-highlight), 0 24px 60px rgba(0, 0, 0, 0.48);
     }
 
     .modal-head {
@@ -1157,6 +923,8 @@
       justify-content: space-between;
       margin-bottom: 18px;
     }
+
+    .modal-title { font-size: 16px; font-weight: 700; }
 
     .modal-close {
       width: 32px;
@@ -1170,406 +938,337 @@
       color: var(--text-muted);
     }
 
-    .modal-close:hover {
-      color: var(--text);
-      background: var(--surface-hover);
-    }
+    .modal-close:hover { color: var(--text); }
 
-    .qr-frame {
-      display: inline-block;
-      padding: 12px;
-      border-radius: 16px;
+    .qr-box {
+      width: 210px;
+      height: 210px;
+      margin: 0 auto 18px;
+      padding: 14px;
+      border-radius: 20px;
       background: var(--qr-bg);
       border: 1px solid var(--border);
-      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .qr-url {
+    .qr-box svg { width: 100%; height: 100%; display: block; }
+
+    .share-url-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 6px 6px 12px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .share-url-text {
+      flex: 1;
+      min-width: 0;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--text-muted);
-      margin-bottom: 16px;
-      word-break: break-all;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .toast {
       position: fixed;
-      right: 20px;
-      bottom: 20px;
-      z-index: 100;
-      padding: 11px 16px;
-      border-radius: 14px;
-      background: var(--surface);
-      border: 1px solid var(--border-hover);
-      box-shadow: var(--top-highlight), 0 14px 32px rgba(0, 0, 0, 0.34);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 500;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 70;
       display: inline-flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border-hover);
+      box-shadow: var(--top-highlight), 0 12px 30px rgba(0, 0, 0, 0.35);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
       opacity: 0;
-      transform: translateY(10px);
       pointer-events: none;
       transition: opacity 200ms ease, transform 200ms ease;
     }
 
-    .toast.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--accent); }
 
-    /* ==========================================================================
-       13. RESPONSIVE BREAKPOINTS (TABLET & MOBILE)
-       ========================================================================== */
     @media (max-width: 900px) {
-      .span-hero,
-      .span-time,
-      .span-games,
-      .span-music,
-      .span-socials,
-      .span-server,
-      .span-player {
+      .span-hero, .span-time, .span-games, .span-music, .span-socials, .span-server, .span-player {
         grid-column: span 12;
       }
-
-      .player-layout {
-        grid-template-columns: 1fr;
-        gap: 14px;
-      }
-
-      .player-right {
-        justify-content: space-between;
-        flex-wrap: wrap;
-      }
+      .player-layout { grid-template-columns: 1fr; gap: 14px; }
+      .player-right { justify-content: space-between; }
     }
 
-    @media (max-width: 640px) {
-      .page-shell {
-        padding: 12px 12px 40px;
-      }
-
-      .top-bar {
-        padding: 6px 8px 6px 12px;
-        top: 10px;
-      }
-
-      .brand-domain {
-        display: none;
-      }
-
-      .seg-btn {
-        padding: 5px 8px;
-        font-size: 11px;
-      }
-
-      .share-label {
-        display: none;
-      }
-
-      .card {
-        padding: 18px;
-        border-radius: 20px;
-      }
-
-      .hero-layout {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .avatar-box {
-        width: 112px;
-        height: 112px;
-      }
-
-      .socials-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .social-tile.span-full {
-        grid-column: span 1;
-      }
-
-      .track-sub,
-      .viz-box,
-      .kbd-hints {
-        display: none;
-      }
-
-      .toast {
-        left: 14px;
-        right: 14px;
-        bottom: 14px;
-        justify-content: center;
-      }
+    @media (max-width: 600px) {
+      .page-shell { padding: 14px 12px 36px; }
+      .card { padding: 18px; border-radius: 20px; }
+      .hero-layout { flex-direction: column; gap: 16px; }
+      .avatar-box { width: 108px; height: 108px; border-radius: 18px; }
+      .socials-grid { grid-template-columns: 1fr; }
+      .social-tile.span-full { grid-column: span 1; }
+      .brand-text-full { display: none; }
+      .seg-btn { padding: 5px 9px; font-size: 11.5px; }
+      .share-label { display: none; }
+      .share-pill-btn { padding: 0 10px; }
+      .kbd-hints, .vol-wrap { display: none; }
     }
   </style>
 </head>
 <body>
   <div class="page-shell">
-
-    <!-- ======================================================================
-         TOP NAVIGATION BAR
-         ====================================================================== -->
     <header class="top-bar">
       <div class="brand-mark">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span class="brand-domain">superspeeddeath.github.io</span>
+        <span class="brand-dot"></span>
+        <span>superspeeddeath<span class="brand-text-full">.github.io</span></span>
       </div>
 
       <div class="top-controls">
-        <!-- Theme Switcher -->
-        <div class="segmented" role="group" aria-label="Theme">
-          <button type="button" class="seg-btn active" data-theme-btn="crimson">Crimson</button>
-          <button type="button" class="seg-btn" data-theme-btn="dark">Dark</button>
-          <button type="button" class="seg-btn" data-theme-btn="light">Light</button>
+        <div class="segmented" role="group" aria-label="Theme switcher">
+          <button class="seg-btn active" data-theme-btn="crimson" type="button">Crimson</button>
+          <button class="seg-btn" data-theme-btn="dark" type="button">Dark</button>
+          <button class="seg-btn" data-theme-btn="light" type="button">Light</button>
         </div>
 
-        <!-- Language Switcher -->
-        <div class="segmented" role="group" aria-label="Language">
-          <button type="button" class="seg-btn lang-btn active" data-lang-btn="ru">RU</button>
-          <button type="button" class="seg-btn lang-btn" data-lang-btn="en">EN</button>
+        <div class="segmented" role="group" aria-label="Language switcher">
+          <button class="lang-btn active" data-lang-btn="ru" type="button">RU</button>
+          <button class="lang-btn" data-lang-btn="en" type="button">EN</button>
         </div>
 
-        <!-- Share / QR Modal Button -->
-        <button type="button" id="share-btn" class="share-pill-btn" aria-label="Share">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <button class="share-pill-btn" id="openShareBtn" type="button" aria-label="Share profile">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="3" width="7" height="7" rx="1"></rect>
             <rect x="14" y="3" width="7" height="7" rx="1"></rect>
             <rect x="3" y="14" width="7" height="7" rx="1"></rect>
-            <path d="M14 14h3v3h-3z"></path>
-            <path d="M20 14v3"></path>
-            <path d="M14 20h7"></path>
+            <path d="M14 14h3v3h-3zM20 14v3h-3M14 20h7"></path>
           </svg>
-          <span class="share-label" data-i18n="share">Поделиться</span>
+          <span class="share-label" data-i18n="shareBtn">Поделиться</span>
         </button>
       </div>
     </header>
 
-    <!-- ======================================================================
-         12-COLUMN TACTILE BENTO GRID (SEPARATE CARDS FOR EVERY CATEGORY)
-         ====================================================================== -->
     <main class="bento-grid">
-
-      <!-- 1. HERO PROFILE CARD (Span 8) -->
-      <section class="card span-hero">
+      <!-- 1. HERO PROFILE -->
+      <section class="card span-hero" aria-label="Profile">
         <div class="hero-layout">
-          <div class="avatar-box" id="avatar-dropzone" title="Upload preview avatar">
-            <img id="avatar-img" class="avatar-img" src="./2279.jpg" alt="SupSpeedy Avatar" />
-
-            <!-- Theme-matched SVG Fallback (never shows broken image icon) -->
-            <div id="avatar-fallback" class="avatar-fallback hidden" aria-hidden="true">
-              <svg viewBox="0 0 200 200" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-                <rect width="200" height="200" fill="var(--surface-2)" />
-                <circle cx="100" cy="100" r="72" fill="none" stroke="var(--border-hover)" stroke-width="1" />
-                <path d="M32 168 L100 32 L168 168" fill="none" stroke="var(--accent)" stroke-width="2" opacity="0.7" />
-                <text x="100" y="106" text-anchor="middle" font-family="Unbounded, sans-serif" font-weight="700" font-size="36" fill="var(--text)">SS</text>
-                <text x="100" y="132" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="600" font-size="10" fill="var(--text-muted)" letter-spacing="1.5">SUPSPEEDY</text>
-              </svg>
-            </div>
-
-            <div class="avatar-overlay">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="17 8 12 3 7 8"></polyline>
-                <line x1="12" y1="3" x2="12" y2="15"></line>
-              </svg>
-              <span data-i18n="uploadAvatar">Загрузить аву</span>
-            </div>
-            <input type="file" id="avatar-file-input" accept="image/*" hidden />
+          <div class="avatar-box">
+            <img class="avatar-img" id="avatarImg" src="2279.jpg" alt="SupSpeedy" />
           </div>
 
           <div class="hero-content">
             <div>
-              <div class="hero-name-row">
+              <div class="hero-title-row">
                 <h1 class="hero-name">SupSpeedy</h1>
                 <span class="hero-handle">@SuperSpeedDeath</span>
               </div>
-              <p class="hero-bio" style="margin-top: 10px;" data-i18n="bio">
-                SupSpeedy — пацан, который вечно пропадает с друзьями в войсе Дискорда, разносит в CS 2 и Roblox и не представляет вечер без плотного плейлиста. Без пафоса, чисто свой вайб.
+              <p class="hero-bio" id="heroBio">
+                <strong>SupSpeedy</strong> — пацан, который вечно пропадает с друзьями в войсе Дискорда, разносит в CS 2 и Roblox и не представляет вечер без плотного плейлиста. Без пафоса, чисто свой вайб.
               </p>
             </div>
 
             <div class="activity-pill">
-              <span class="activity-dot" aria-hidden="true"></span>
-              <span data-i18n="activity">Играю на ПК с друзьями в ДС</span>
+              <span class="activity-dot"></span>
+              <span data-i18n="mainHobby">Играю на ПК с друзьями в ДС</span>
             </div>
 
             <div class="hero-actions">
-              <button type="button" id="copy-ds-hero" class="btn-primary">
+              <button class="btn-primary" id="copyDiscordHeroBtn" type="button">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/>
+                  <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
                 </svg>
                 <span data-i18n="copyDiscord">Скопировать ДС</span>
               </button>
 
-              <button type="button" id="respect-btn" class="btn-secondary">
-                <svg class="heart-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <button class="btn-secondary" id="respectBtn" type="button">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
                 </svg>
-                <span data-i18n="respect">Респект</span>
-                <span id="respect-count" class="font-mono tabular-nums">42</span>
+                <span data-i18n="respectLabel">Респект</span>
+                <span class="font-mono tabular-nums" id="respectCount">42</span>
               </button>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 2. LOCAL TIME & VIBE CARD (Span 4 — NO CITY/COUNTRY) -->
-      <section class="card time-card span-time">
-        <div>
-          <div class="card-header" style="margin-bottom: 14px;">
-            <div class="card-title-group">
-              <svg class="card-title-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"></circle>
-                <polyline points="12 6 12 12 16 14"></polyline>
-              </svg>
-              <h2 class="card-title" data-i18n="myTime">Моё время</h2>
-            </div>
-            <span class="badge">UTC+3</span>
-          </div>
-
-          <div id="live-clock" class="clock-display tabular-nums">--:--:--</div>
-          <div id="live-date" class="date-display">—</div>
+      <!-- 2. LOCAL TIME -->
+      <section class="card span-time" aria-label="Local time">
+        <div class="card-header">
+          <span class="card-label">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span data-i18n="timeTitle">Моё время</span>
+          </span>
+          <span class="card-badge">UTC+3</span>
         </div>
 
-        <div class="status-pill">
-          <span class="breathing-dot" aria-hidden="true"></span>
-          <span id="dynamic-status">Онлайн · В войсе с друзьями</span>
+        <div class="time-main">
+          <div class="clock-digits tabular-nums" id="liveClock">--:--:--</div>
+          <div class="clock-date" id="liveDate">--</div>
+        </div>
+
+        <div class="status-row">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">Онлайн — В войсе с друзьями</span>
         </div>
       </section>
 
-      <!-- 3. GAMES CARD (Span 6 — SEPARATE TILE, STRICTLY CS 2 & ROBLOX) -->
-      <section class="card span-games">
+      <!-- 3. GAMES -->
+      <section class="card span-games" aria-label="Games">
         <div class="card-header">
-          <div class="card-title-group">
-            <svg class="card-title-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <span class="card-label">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <line x1="6" y1="12" x2="10" y2="12"></line>
               <line x1="8" y1="10" x2="8" y2="14"></line>
               <line x1="15" y1="13" x2="15.01" y2="13"></line>
               <line x1="18" y1="11" x2="18.01" y2="11"></line>
               <rect x="2" y="6" width="20" height="12" rx="4"></rect>
             </svg>
-            <h2 class="card-title" data-i18n="gamesTitle">Игры</h2>
-          </div>
-          <span class="badge">PC ONLY</span>
+            <span data-i18n="gamesTitle">Игры</span>
+          </span>
+          <span class="card-badge">PC · 2</span>
         </div>
 
-        <div class="games-list">
-          <div class="game-tile">
-            <div class="game-left">
-              <div class="game-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-                  <circle cx="12" cy="12" r="7"></circle>
-                  <line x1="12" y1="2" x2="12" y2="6"></line>
-                  <line x1="12" y1="18" x2="12" y2="22"></line>
-                  <line x1="2" y1="12" x2="6" y2="12"></line>
-                  <line x1="18" y1="12" x2="22" y2="12"></line>
-                  <circle cx="12" cy="12" r="1.2" fill="currentColor"></circle>
+        <div class="item-stack">
+          <div class="row-tile">
+            <div class="row-left">
+              <div class="row-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <line x1="12" y1="3" x2="12" y2="7"></line>
+                  <line x1="12" y1="17" x2="12" y2="21"></line>
+                  <line x1="3" y1="12" x2="7" y2="12"></line>
+                  <line x1="17" y1="12" x2="21" y2="12"></line>
                 </svg>
               </div>
-              <div>
-                <div class="game-name-row">
-                  <span class="game-name">CS 2</span>
-                  <span class="game-genre">FPS / Competitive</span>
-                </div>
-                <div class="game-desc" data-i18n="csDesc">Катки с тимой</div>
+              <div class="row-info">
+                <div class="row-title">Counter-Strike 2</div>
+                <div class="row-sub" data-i18n="csSub">Катки в пати и клатчи</div>
               </div>
             </div>
+            <span class="row-tag">CS 2</span>
           </div>
 
-          <div class="game-tile">
-            <div class="game-left">
-              <div class="game-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round">
+          <div class="row-tile">
+            <div class="row-left">
+              <div class="row-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="4.5" y="4.5" width="15" height="15" rx="2" transform="rotate(14 12 12)"></rect>
-                  <rect x="10.2" y="10.2" width="3.6" height="3.6" transform="rotate(14 12 12)" fill="currentColor"></rect>
+                  <rect x="10" y="10" width="4" height="4" transform="rotate(14 12 12)"></rect>
                 </svg>
               </div>
-              <div>
-                <div class="game-name-row">
-                  <span class="game-name">Roblox</span>
-                  <span class="game-genre">Sandbox / Action</span>
-                </div>
-                <div class="game-desc" data-i18n="robloxDesc">Вечерний угар с друзьями</div>
+              <div class="row-info">
+                <div class="row-title">Roblox</div>
+                <div class="row-sub" data-i18n="rbxSub">Файты и забеги с друзьями</div>
               </div>
             </div>
+            <span class="row-tag">RBX</span>
           </div>
         </div>
       </section>
 
-      <!-- 4. MUSIC / PLAYLIST CARD (Span 6 — SEPARATE TILE, STRICTLY 3 ARTISTS -> SPOTIFY) -->
-      <section class="card span-music">
+      <!-- 4. MUSIC (SPOTIFY ONLY) -->
+      <section class="card span-music" aria-label="Music">
         <div class="card-header">
-          <div class="card-title-group">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="var(--spotify)" style="flex-shrink:0;">
-              <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.503 17.308a.748.748 0 0 1-1.03.249c-2.82-1.723-6.37-2.113-10.551-1.158a.75.75 0 1 1-.334-1.462c4.576-1.046 8.5-.596 11.666 1.34a.75.75 0 0 1 .249 1.031zm1.469-3.266a.936.936 0 0 1-1.288.308c-3.228-1.984-8.15-2.559-11.969-1.4a.937.937 0 1 1-.544-1.793c4.364-1.324 9.786-.683 13.493 1.596a.937.937 0 0 1 .308 1.289zm.126-3.4c-3.871-2.299-10.258-2.51-13.954-1.388a1.124 1.124 0 1 1-.653-2.152c4.243-1.288 11.298-1.039 15.753 1.606a1.124 1.124 0 0 1-1.146 1.934z"/>
+          <span class="card-label">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18V5l12-2v13"></path>
+              <circle cx="6" cy="18" r="3"></circle>
+              <circle cx="18" cy="16" r="3"></circle>
             </svg>
-            <h2 class="card-title" data-i18n="musicTitle">Музыка</h2>
-          </div>
-          <a href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" class="badge badge-spotify">Spotify</a>
+            <span data-i18n="musicTitle">Музыка</span>
+          </span>
+          <span class="card-badge badge-spotify">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+            </svg>
+            Spotify
+          </span>
         </div>
 
-        <div class="artists-list">
-          <a href="https://open.spotify.com/search/madk1d" target="_blank" rel="noopener noreferrer" class="artist-row">
-            <div class="artist-left">
-              <span class="artist-num">01</span>
-              <span class="artist-name">madk1d</span>
+        <div class="item-stack">
+          <a class="row-tile" href="https://open.spotify.com/search/madk1d" target="_blank" rel="noopener">
+            <div class="row-left">
+              <div class="row-icon spotify-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+                </svg>
+              </div>
+              <div class="row-info">
+                <div class="row-title">madk1d</div>
+                <div class="row-sub" data-i18n="openSpotify">Открыть в Spotify</div>
+              </div>
             </div>
-            <div class="artist-right">
-              <span class="spotify-dot" aria-hidden="true"></span>
-              <svg class="arrow-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="7" y1="17" x2="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg>
-            </div>
+            <svg class="row-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
           </a>
 
-          <a href="https://open.spotify.com/search/Kai%20Angel" target="_blank" rel="noopener noreferrer" class="artist-row">
-            <div class="artist-left">
-              <span class="artist-num">02</span>
-              <span class="artist-name">Kai Angel</span>
+          <a class="row-tile" href="https://open.spotify.com/search/Kai%20Angel" target="_blank" rel="noopener">
+            <div class="row-left">
+              <div class="row-icon spotify-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+                </svg>
+              </div>
+              <div class="row-info">
+                <div class="row-title">Kai Angel</div>
+                <div class="row-sub" data-i18n="openSpotify">Открыть в Spotify</div>
+              </div>
             </div>
-            <div class="artist-right">
-              <span class="spotify-dot" aria-hidden="true"></span>
-              <svg class="arrow-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="7" y1="17" x2="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg>
-            </div>
+            <svg class="row-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
           </a>
 
-          <a href="https://open.spotify.com/search/VILLIAN" target="_blank" rel="noopener noreferrer" class="artist-row">
-            <div class="artist-left">
-              <span class="artist-num">03</span>
-              <span class="artist-name">VILLIAN</span>
+          <a class="row-tile" href="https://open.spotify.com/search/VILLIAN" target="_blank" rel="noopener">
+            <div class="row-left">
+              <div class="row-icon spotify-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+                </svg>
+              </div>
+              <div class="row-info">
+                <div class="row-title">VILLIAN</div>
+                <div class="row-sub" data-i18n="openSpotify">Открыть в Spotify</div>
+              </div>
             </div>
-            <div class="artist-right">
-              <span class="spotify-dot" aria-hidden="true"></span>
-              <svg class="arrow-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="7" y1="17" x2="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg>
-            </div>
+            <svg class="row-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
           </a>
         </div>
       </section>
 
-      <!-- 5. SOCIALS & LINKS CARD (Span 7 — SEPARATE TILE) -->
-      <section class="card span-socials">
+      <!-- 5. SOCIALS -->
+      <section class="card span-socials" aria-label="Social links">
         <div class="card-header">
-          <div class="card-title-group">
-            <svg class="card-title-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <span class="card-label">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
               <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
             </svg>
-            <h2 class="card-title" data-i18n="linksTitle">Ссылки</h2>
-          </div>
-          <span class="badge">CONTACTS</span>
+            <span data-i18n="socialsTitle">Ссылки</span>
+          </span>
+          <span class="card-badge">@SuperSpeedDeath</span>
         </div>
 
         <div class="socials-grid">
-          <a href="https://t.me/SuperSpeedDeath" target="_blank" rel="noopener noreferrer" class="social-tile">
+          <a class="social-tile" href="https://t.me/SuperSpeedDeath" target="_blank" rel="noopener">
             <div class="social-left">
               <div class="social-icon">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
@@ -1581,13 +1280,25 @@
                 <div class="social-handle">@SuperSpeedDeath</div>
               </div>
             </div>
-            <svg class="arrow-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="7" y1="17" x2="17" y2="7"></line>
-              <polyline points="7 7 17 7 17 17"></polyline>
-            </svg>
+            <svg class="row-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
           </a>
 
-          <a href="https://youtube.com/@SuperSpeedDeath" target="_blank" rel="noopener noreferrer" class="social-tile">
+          <button class="social-tile" id="copyDiscordTileBtn" type="button">
+            <div class="social-left">
+              <div class="social-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+                </svg>
+              </div>
+              <div class="social-info">
+                <div class="social-name">Discord</div>
+                <div class="social-handle">superspeeddeath</div>
+              </div>
+            </div>
+            <svg class="row-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          </button>
+
+          <a class="social-tile" href="https://www.youtube.com/@SuperSpeedDeath" target="_blank" rel="noopener">
             <div class="social-left">
               <div class="social-icon">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
@@ -1599,16 +1310,13 @@
                 <div class="social-handle">@SuperSpeedDeath</div>
               </div>
             </div>
-            <svg class="arrow-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="7" y1="17" x2="17" y2="7"></line>
-              <polyline points="7 7 17 7 17 17"></polyline>
-            </svg>
+            <svg class="row-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
           </a>
 
-          <a href="https://tiktok.com/@SuperSpeedDeath" target="_blank" rel="noopener noreferrer" class="social-tile">
+          <a class="social-tile" href="https://www.tiktok.com/@SuperSpeedDeath" target="_blank" rel="noopener">
             <div class="social-left">
               <div class="social-icon">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
                 </svg>
               </div>
@@ -1617,13 +1325,10 @@
                 <div class="social-handle">@SuperSpeedDeath</div>
               </div>
             </div>
-            <svg class="arrow-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="7" y1="17" x2="17" y2="7"></line>
-              <polyline points="7 7 17 7 17 17"></polyline>
-            </svg>
+            <svg class="row-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
           </a>
 
-          <a href="https://steamcommunity.com/id/SupSpeedyDeath" target="_blank" rel="noopener noreferrer" class="social-tile">
+          <a class="social-tile span-full" href="https://steamcommunity.com/id/SupSpeedyDeath" target="_blank" rel="noopener">
             <div class="social-left">
               <div class="social-icon">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
@@ -1635,1066 +1340,758 @@
                 <div class="social-handle">SupSpeedyDeath</div>
               </div>
             </div>
-            <svg class="arrow-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="7" y1="17" x2="17" y2="7"></line>
-              <polyline points="7 7 17 7 17 17"></polyline>
-            </svg>
+            <svg class="row-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
           </a>
+        </div>
+      </section>
 
-          <button type="button" id="copy-ds-social" class="social-tile span-full">
-            <div class="social-left">
-              <div class="social-icon">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/>
-                </svg>
-              </div>
-              <div class="social-info">
-                <div class="social-name">Discord</div>
-                <div class="social-handle">SuperSpeedDeath</div>
-              </div>
-            </div>
-            <svg class="arrow-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="9" y="9" width="13" height="13" rx="2"></rect>
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+      <!-- 6. DISCORD SERVER -->
+      <section class="card span-server" aria-label="Discord server">
+        <div class="card-header">
+          <span class="card-label">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/>
             </svg>
-          </button>
+            <span data-i18n="serverLabel">Дискорд-сервер</span>
+          </span>
+          <span class="card-badge">discord.gg</span>
         </div>
-      </section>
 
-      <!-- 6. DISCORD SERVER CARD (Span 5 — SEPARATE TILE) -->
-      <section class="card server-card span-server">
-        <div>
-          <div class="card-header" style="margin-bottom: 12px;">
-            <div class="card-title-group">
-              <svg class="card-title-icon" width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/>
-              </svg>
-              <h2 class="card-title" data-i18n="serverTitle">Мой Discord-сервер</h2>
-            </div>
-            <span class="badge">VOICE</span>
-          </div>
-
+        <div class="server-body">
+          <h2 class="server-title" data-i18n="serverTitle">Наш ДС с друзьями</h2>
           <p class="server-desc" data-i18n="serverDesc">
-            Место, где я чаще всего сижу в войсе, играю и общаюсь с друзьями. Залетай на чилл.
+            Основной сервер, где мы сидим в войсе, собираемся в CS 2 и Roblox и просто общаемся. Залетай.
           </p>
-          <div class="invite-chip">discord.gg/wHeXTgcsGW</div>
         </div>
 
-        <a href="https://discord.gg/wHeXTgcsGW" target="_blank" rel="noopener noreferrer" class="btn-primary" style="width: 100%;">
-          <span data-i18n="joinServer">Зайти на сервер</span>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="7" y1="17" x2="17" y2="7"></line>
-            <polyline points="7 7 17 7 17 17"></polyline>
-          </svg>
-        </a>
+        <div class="server-footer">
+          <span class="server-code">wHeXTgcsGW</span>
+          <a class="btn-primary" href="https://discord.gg/wHeXTgcsGW" target="_blank" rel="noopener">
+            <span data-i18n="joinServer">Зайти на сервер</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+          </a>
+        </div>
       </section>
 
-      <!-- 7. FULL-WIDTH BACKGROUND MUSIC PLAYER (Span 12 — SEPARATE TILE) -->
-      <section class="card span-player">
+      <!-- 7. AUDIO PLAYER -->
+      <section class="card span-player" aria-label="Ambient audio player">
         <div class="player-layout">
-          <div class="transport-group">
-            <button type="button" id="prev-btn" class="ctrl-btn" aria-label="Previous track">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/>
-              </svg>
+          <div class="player-controls">
+            <button class="ctrl-btn" id="prevTrackBtn" type="button" aria-label="Previous track">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5"></line></svg>
             </button>
-            <button type="button" id="play-btn" class="ctrl-btn play-main" aria-label="Play or pause">
-              <svg id="play-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M8 5v14l11-7z"/>
-              </svg>
-              <svg id="pause-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
-                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
-              </svg>
+
+            <button class="ctrl-btn play-main" id="playPauseBtn" type="button" aria-label="Play or pause">
+              <svg id="playIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+              <svg id="pauseIcon" style="display:none" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>
             </button>
-            <button type="button" id="next-btn" class="ctrl-btn" aria-label="Next track">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
-              </svg>
+
+            <button class="ctrl-btn" id="nextTrackBtn" type="button" aria-label="Next track">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg>
             </button>
           </div>
 
           <div class="player-center">
             <div class="player-meta-row">
               <div class="track-title-wrap">
-                <span id="track-title" class="track-title">Midnight Drift</span>
-                <span id="track-section" class="section-pill">INTRO</span>
+                <span class="track-title" id="trackTitle">Midnight Drift</span>
+                <span class="section-pill" id="sectionBadge">Intro</span>
               </div>
-              <span id="track-sub" class="track-sub">Dark Trap · 138 BPM</span>
+              <span class="track-time tabular-nums" id="trackTime">00:00 / 02:32</span>
             </div>
 
-            <div class="progress-row">
-              <span id="time-current" class="time-label tabular-nums">0:00</span>
-              <div id="progress-hit" class="progress-hit" role="slider" aria-label="Seek">
-                <div class="progress-track">
-                  <div id="progress-fill" class="progress-fill"></div>
-                </div>
+            <div class="progress-bar-wrap" id="progressBarWrap" role="slider" aria-label="Seek audio" tabindex="0">
+              <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
               </div>
-              <span id="time-total" class="time-label right tabular-nums">1:51</span>
             </div>
           </div>
 
           <div class="player-right">
-            <div class="viz-box">
-              <canvas id="eq-canvas"></canvas>
+            <div class="viz-bars" id="vizBars" aria-hidden="true">
+              <span class="viz-bar"></span>
+              <span class="viz-bar"></span>
+              <span class="viz-bar"></span>
+              <span class="viz-bar"></span>
+              <span class="viz-bar"></span>
+              <span class="viz-bar"></span>
+              <span class="viz-bar"></span>
+              <span class="viz-bar"></span>
             </div>
 
-            <div class="vol-group">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-              </svg>
-              <input type="range" id="vol-slider" class="vol-slider" min="0" max="1" step="0.01" value="0.6" aria-label="Volume" />
+            <div class="vol-wrap">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+              <input class="vol-slider" id="volSlider" type="range" min="0" max="1" step="0.01" value="0.65" aria-label="Volume" />
             </div>
 
-            <label for="mp3-file-input" class="mp3-btn" title="Upload MP3 / WAV">
+            <button class="upload-mp3-btn" id="uploadMp3Btn" type="button">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
               <span>+ MP3</span>
-            </label>
-            <input type="file" id="mp3-file-input" accept="audio/*" hidden />
+            </button>
+            <input id="mp3FileInput" type="file" accept="audio/*" hidden />
           </div>
         </div>
       </section>
     </main>
 
-    <!-- ======================================================================
-         FOOTER
-         ====================================================================== -->
     <footer class="site-footer">
-      <span>© 2026 SupSpeedy</span>
+      <span>SupSpeedy · @SuperSpeedDeath</span>
       <div class="kbd-hints">
-        <span class="kbd-item"><kbd>Space</kbd> <span data-i18n="kbdAudio">музыка</span></span>
-        <span class="kbd-item"><kbd>T</kbd> <span data-i18n="kbdTheme">тема</span></span>
-        <span class="kbd-item"><kbd>L</kbd> <span data-i18n="kbdLang">язык</span></span>
+        <span><span class="kbd">Space</span> <span data-i18n="hintPlay">музыка</span></span>
+        <span><span class="kbd">T</span> <span data-i18n="hintTheme">тема</span></span>
+        <span><span class="kbd">L</span> <span data-i18n="hintLang">язык</span></span>
       </div>
     </footer>
   </div>
 
-  <!-- ========================================================================
-       SHARE & QR MODAL
-       ======================================================================== -->
-  <div id="qr-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Share profile">
+  <!-- SHARE MODAL -->
+  <div class="modal-backdrop" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
     <div class="modal-card">
       <div class="modal-head">
-        <h3 class="card-title" data-i18n="shareTitle">Поделиться</h3>
-        <button type="button" id="qr-close" class="modal-close" aria-label="Close">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
+        <h3 class="modal-title" id="shareModalTitle" data-i18n="shareModalTitle">Поделиться профилем</h3>
+        <button class="modal-close" id="closeShareBtn" type="button" aria-label="Close">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
         </button>
       </div>
-
-      <div class="qr-frame">
-        <canvas id="qr-canvas" width="196" height="196" style="display:block;"></canvas>
+      <div class="qr-box" id="qrBox"></div>
+      <div class="share-url-row">
+        <span class="share-url-text">https://superspeeddeath.github.io/</span>
+        <button class="btn-primary" id="copySiteUrlBtn" type="button" style="height:34px;padding:0 12px;font-size:12px;" data-i18n="copyBtn">Копировать</button>
       </div>
-      <div class="qr-url">https://superspeeddeath.github.io</div>
-
-      <button type="button" id="copy-url-btn" class="btn-primary" style="width: 100%;">
-        <span data-i18n="copyLink">Скопировать ссылку</span>
-      </button>
     </div>
   </div>
 
-  <!-- TOAST NOTIFICATION -->
-  <div id="toast" class="toast" role="status" aria-live="polite">
-    <span class="brand-dot" aria-hidden="true"></span>
-    <span id="toast-text">OK</span>
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-dot"></span>
+    <span id="toastText"></span>
   </div>
 
-  <audio id="custom-audio" loop crossorigin="anonymous"></audio>
-
   <script>
-    (function () {
-      'use strict';
-
-      /* ========================================================================
-         1. TRANSLATIONS (RU / EN)
-         ======================================================================== */
-      const I18N = {
-        ru: {
-          share: 'Поделиться',
-          shareTitle: 'Поделиться',
-          uploadAvatar: 'Загрузить аву',
-          bio: 'SupSpeedy — пацан, который вечно пропадает с друзьями в войсе Дискорда, разносит в CS 2 и Roblox и не представляет вечер без плотного плейлиста. Без пафоса, чисто свой вайб.',
-          activity: 'Играю на ПК с друзьями в ДС',
-          copyDiscord: 'Скопировать ДС',
-          respect: 'Респект',
-          myTime: 'Моё время',
-          statusOnline: 'Онлайн · В войсе с друзьями',
-          statusLate: 'Ночная катка',
-          statusSleep: 'Сплю · АФК',
-          gamesTitle: 'Игры',
-          csDesc: 'Катки с тимой',
-          robloxDesc: 'Вечерний угар с друзьями',
-          musicTitle: 'Музыка',
-          linksTitle: 'Ссылки',
-          serverTitle: 'Мой Discord-сервер',
-          serverDesc: 'Место, где я чаще всего сижу в войсе, играю и общаюсь с друзьями. Залетай на чилл.',
-          joinServer: 'Зайти на сервер',
-          copyLink: 'Скопировать ссылку',
-          kbdAudio: 'музыка',
-          kbdTheme: 'тема',
-          kbdLang: 'язык',
-          toastDs: 'Дискорд скопирован!',
-          toastUrl: 'Ссылка скопирована!',
-          toastAvatar: 'Аватарка сохранена для превью',
-          toastMp3: 'Трек загружен',
-          toastLang: 'Язык: Русский',
-          toastTheme: 'Тема: '
-        },
-        en: {
-          share: 'Share',
-          shareTitle: 'Share Profile',
-          uploadAvatar: 'Upload avatar',
-          bio: 'SupSpeedy — always hanging out in Discord voice with the squad, grinding CS 2 and Roblox, and keeping the playlist loud. No pretension, just pure vibe.',
-          activity: 'Gaming on PC with friends on Discord',
-          copyDiscord: 'Copy Discord',
-          respect: 'Respect',
-          myTime: 'My Time',
-          statusOnline: 'Online · In Discord voice',
-          statusLate: 'Late night session',
-          statusSleep: 'Sleeping · AFK',
-          gamesTitle: 'Games',
-          csDesc: 'Squad matches',
-          robloxDesc: 'Fun runs with friends',
-          musicTitle: 'Music',
-          linksTitle: 'Links',
-          serverTitle: 'My Discord Server',
-          serverDesc: 'Where I hang out in voice, game, and chill with friends most of the time. Drop by.',
-          joinServer: 'Join Server',
-          copyLink: 'Copy link',
-          kbdAudio: 'music',
-          kbdTheme: 'theme',
-          kbdLang: 'language',
-          toastDs: 'Discord copied!',
-          toastUrl: 'Link copied!',
-          toastAvatar: 'Preview avatar saved',
-          toastMp3: 'Track loaded',
-          toastLang: 'Language: English',
-          toastTheme: 'Theme: '
-        }
-      };
-
-      const THEMES = ['crimson', 'dark', 'light'];
-      let currentLang = 'ru';
-      let currentTheme = 'crimson';
-
-      const $ = (id) => document.getElementById(id);
-      const t = (key) => (I18N[currentLang] && I18N[currentLang][key]) || key;
-
-      /* ========================================================================
-         2. TOAST & IFRAME-SAFE CLIPBOARD
-         ======================================================================== */
-      let toastTimer = null;
-      function showToast(msg) {
-        const toast = $('toast');
-        const textEl = $('toast-text');
-        if (!toast || !textEl) return;
-        textEl.textContent = msg;
-        toast.classList.add('visible');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.remove('visible'), 2200);
+    const I18N = {
+      ru: {
+        shareBtn: 'Поделиться',
+        heroBioHtml: '<strong>SupSpeedy</strong> — пацан, который вечно пропадает с друзьями в войсе Дискорда, разносит в CS 2 и Roblox и не представляет вечер без плотного плейлиста. Без пафоса, чисто свой вайб.',
+        mainHobby: 'Играю на ПК с друзьями в ДС',
+        copyDiscord: 'Скопировать ДС',
+        respectLabel: 'Респект',
+        timeTitle: 'Моё время',
+        gamesTitle: 'Игры',
+        csSub: 'Катки в пати и клатчи',
+        rbxSub: 'Файты и забеги с друзьями',
+        musicTitle: 'Музыка',
+        openSpotify: 'Открыть в Spotify',
+        socialsTitle: 'Ссылки',
+        serverLabel: 'Дискорд-сервер',
+        serverTitle: 'Наш ДС с друзьями',
+        serverDesc: 'Основной сервер, где мы сидим в войсе, собираемся в CS 2 и Roblox и просто общаемся. Залетай.',
+        joinServer: 'Зайти на сервер',
+        hintPlay: 'музыка',
+        hintTheme: 'тема',
+        hintLang: 'язык',
+        shareModalTitle: 'Поделиться профилем',
+        copyBtn: 'Копировать',
+        toastDiscord: 'Ник superspeeddeath скопирован',
+        toastUrl: 'Ссылка на сайт скопирована',
+        toastRespect: 'Респект засчитан',
+        toastTheme: 'Тема: ',
+        toastLang: 'Язык: Русский',
+        toastMp3: 'Трек загружен: ',
+        statusOnline: 'Онлайн — В войсе с друзьями',
+        statusNight: 'Ночной режим — Поздний вайб',
+        months: ['Янв', 'Фев', 'Мар', 'Апр', 'Май', 'Июн', 'Июл', 'Авг', 'Сен', 'Окт', 'Ноя', 'Дек'],
+        days: ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб']
+      },
+      en: {
+        shareBtn: 'Share',
+        heroBioHtml: '<strong>SupSpeedy</strong> — hanging out in Discord voice with friends, grinding CS 2 and Roblox, and never skipping a late-night playlist. No fake flex, just pure vibe.',
+        mainHobby: 'Gaming on PC with friends on Discord',
+        copyDiscord: 'Copy Discord',
+        respectLabel: 'Respect',
+        timeTitle: 'Local Time',
+        gamesTitle: 'Games',
+        csSub: 'Party queues & clutches',
+        rbxSub: 'Fights & runs with friends',
+        musicTitle: 'Music',
+        openSpotify: 'Open in Spotify',
+        socialsTitle: 'Socials',
+        serverLabel: 'Discord Server',
+        serverTitle: 'Our Friends Discord',
+        serverDesc: 'Main hangout server where we chill in voice, queue CS 2 and Roblox, and talk. Hop in.',
+        joinServer: 'Join Server',
+        hintPlay: 'music',
+        hintTheme: 'theme',
+        hintLang: 'language',
+        shareModalTitle: 'Share Profile',
+        copyBtn: 'Copy',
+        toastDiscord: 'Copied superspeeddeath',
+        toastUrl: 'Site URL copied',
+        toastRespect: 'Respect added',
+        toastTheme: 'Theme: ',
+        toastLang: 'Language: English',
+        toastMp3: 'Loaded track: ',
+        statusOnline: 'Online — In voice with friends',
+        statusNight: 'Late Night — Chill mode',
+        months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+        days: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
       }
+    };
 
-      function copyText(text, toastKey) {
-        try {
-          const ta = document.createElement('textarea');
-          ta.value = text;
-          ta.setAttribute('readonly', '');
-          ta.style.position = 'fixed';
-          ta.style.left = '-9999px';
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand('copy');
-          document.body.removeChild(ta);
-          showToast(t(toastKey));
-        } catch (_) {}
-      }
+    const THEMES = ['crimson', 'dark', 'light'];
+    let currentTheme = 'crimson';
+    let currentLang = 'ru';
 
-      /* ========================================================================
-         3. SMART AVATAR SYSTEM (2279.jpg / 2410.jpg + SVG FALLBACK + UPLOAD)
-         ======================================================================== */
-      const avatarImg = $('avatar-img');
-      const avatarFallback = $('avatar-fallback');
-      const avatarDropzone = $('avatar-dropzone');
-      const avatarFileInput = $('avatar-file-input');
+    const avatarImg = document.getElementById('avatarImg');
 
-      function getAvatarSlot(theme) {
-        return theme === 'crimson' ? 'ss_avatar_crimson' : 'ss_avatar_dark';
-      }
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2100);
+    }
 
-      function updateAvatar(theme) {
-        if (!avatarImg || !avatarFallback) return;
-        let saved = null;
-        try { saved = localStorage.getItem(getAvatarSlot(theme)); } catch (_) {}
-        const src = saved || (theme === 'crimson' ? './2279.jpg' : './2410.jpg');
-        avatarImg.classList.remove('hidden');
-        avatarFallback.classList.add('hidden');
-        avatarImg.src = src;
-      }
+    function applyTheme(theme, notify = false) {
+      currentTheme = THEMES.includes(theme) ? theme : 'crimson';
+      document.documentElement.setAttribute('data-theme', currentTheme);
 
-      if (avatarImg && avatarFallback) {
-        avatarImg.addEventListener('error', () => {
-          avatarImg.classList.add('hidden');
-          avatarFallback.classList.remove('hidden');
-        });
-        avatarImg.addEventListener('load', () => {
-          avatarImg.classList.remove('hidden');
-          avatarFallback.classList.add('hidden');
-        });
-      }
-
-      function handleAvatarFile(file) {
-        if (!file || !file.type.startsWith('image/')) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          const dataUrl = reader.result;
-          try { localStorage.setItem(getAvatarSlot(currentTheme), dataUrl); } catch (_) {}
-          if (avatarImg) avatarImg.src = dataUrl;
-          showToast(t('toastAvatar'));
-        };
-        reader.readAsDataURL(file);
-      }
-
-      if (avatarDropzone && avatarFileInput) {
-        avatarDropzone.addEventListener('click', () => avatarFileInput.click());
-        avatarFileInput.addEventListener('change', (e) => {
-          if (e.target.files && e.target.files[0]) handleAvatarFile(e.target.files[0]);
-          e.target.value = '';
-        });
-
-        ['dragenter', 'dragover'].forEach((ev) => {
-          avatarDropzone.addEventListener(ev, (e) => {
-            e.preventDefault();
-            avatarDropzone.classList.add('drag-over');
-          });
-        });
-        ['dragleave', 'drop'].forEach((ev) => {
-          avatarDropzone.addEventListener(ev, (e) => {
-            e.preventDefault();
-            avatarDropzone.classList.remove('drag-over');
-          });
-        });
-        avatarDropzone.addEventListener('drop', (e) => {
-          const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
-          if (file) handleAvatarFile(file);
-        });
-      }
-
-      /* ========================================================================
-         4. THEME & LANGUAGE SWITCHERS
-         ======================================================================== */
-      function applyTheme(theme, silent) {
-        currentTheme = THEMES.includes(theme) ? theme : 'crimson';
-        document.documentElement.setAttribute('data-theme', currentTheme);
-        document.querySelectorAll('[data-theme-btn]').forEach((btn) => {
-          btn.classList.toggle('active', btn.getAttribute('data-theme-btn') === currentTheme);
-        });
-        updateAvatar(currentTheme);
-        renderQRCode('https://superspeeddeath.github.io');
-        try { localStorage.setItem('ss_theme', currentTheme); } catch (_) {}
-        if (!silent) showToast(t('toastTheme') + currentTheme.charAt(0).toUpperCase() + currentTheme.slice(1));
-      }
-
-      function applyLang(lang, silent) {
-        currentLang = lang === 'en' ? 'en' : 'ru';
-        document.documentElement.lang = currentLang;
-        document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
-          btn.classList.toggle('active', btn.getAttribute('data-lang-btn') === currentLang);
-        });
-        document.querySelectorAll('[data-i18n]').forEach((el) => {
-          const key = el.getAttribute('data-i18n');
-          if (I18N[currentLang][key]) el.textContent = I18N[currentLang][key];
-        });
-        updateClock();
-        try { localStorage.setItem('ss_lang', currentLang); } catch (_) {}
-        if (!silent) showToast(t('toastLang'));
-      }
-
-      document.querySelectorAll('[data-theme-btn]').forEach((btn) => {
-        btn.addEventListener('click', () => applyTheme(btn.getAttribute('data-theme-btn'), false));
+      document.querySelectorAll('[data-theme-btn]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.themeBtn === currentTheme);
       });
 
-      document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const nextLang = btn.getAttribute('data-lang-btn');
-          if (nextLang !== currentLang) applyLang(nextLang, false);
-        });
+      // Прямая привязка файлов из корня репозитория без localStorage
+      avatarImg.src = currentTheme === 'crimson' ? '2279.jpg' : '2410.jpg';
+
+      if (notify) {
+        const label = currentTheme.charAt(0).toUpperCase() + currentTheme.slice(1);
+        showToast(I18N[currentLang].toastTheme + label);
+      }
+    }
+
+    function applyLang(lang, notify = false) {
+      currentLang = lang === 'en' ? 'en' : 'ru';
+      document.documentElement.lang = currentLang;
+      const dict = I18N[currentLang];
+
+      document.querySelectorAll('[data-lang-btn]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.langBtn === currentLang);
       });
 
-      /* ========================================================================
-         5. LIVE UTC+3 CLOCK & DYNAMIC STATUS (NO CITY/COUNTRY)
-         ======================================================================== */
-      function updateClock() {
-        const clockEl = $('live-clock');
-        const dateEl = $('live-date');
-        const statusEl = $('dynamic-status');
-        if (!clockEl || !dateEl || !statusEl) return;
+      document.getElementById('heroBio').innerHTML = dict.heroBioHtml;
 
-        try {
-          const now = new Date();
-          const locale = currentLang === 'en' ? 'en-GB' : 'ru-RU';
-
-          clockEl.textContent = now.toLocaleTimeString('ru-RU', {
-            timeZone: 'Europe/Moscow',
-            hour: '2-digit',
-            minute: '2-digit',
-            second: '2-digit'
-          });
-
-          dateEl.textContent = now.toLocaleDateString(locale, {
-            timeZone: 'Europe/Moscow',
-            weekday: 'short',
-            day: 'numeric',
-            month: 'short'
-          });
-
-          const hour = parseInt(now.toLocaleTimeString('en-GB', {
-            timeZone: 'Europe/Moscow',
-            hour: '2-digit',
-            hour12: false
-          }), 10);
-
-          if (hour >= 10 && hour < 23) {
-            statusEl.textContent = t('statusOnline');
-          } else if (hour >= 23 || hour < 3) {
-            statusEl.textContent = t('statusLate');
-          } else {
-            statusEl.textContent = t('statusSleep');
-          }
-        } catch (_) {
-          clockEl.textContent = '--:--:--';
-        }
-      }
-      setInterval(updateClock, 1000);
-
-      /* ========================================================================
-         6. INTERACTIVE RESPECT BUTTON
-         ======================================================================== */
-      const respectBtn = $('respect-btn');
-      const respectCountEl = $('respect-count');
-      let respectCount = 42;
-      let hasLiked = false;
-
-      function initRespect() {
-        try {
-          const saved = parseInt(localStorage.getItem('ss_respect_count'), 10);
-          if (!isNaN(saved)) respectCount = saved;
-          hasLiked = localStorage.getItem('ss_respect_liked') === '1';
-        } catch (_) {}
-        if (respectCountEl) respectCountEl.textContent = respectCount;
-        if (respectBtn) respectBtn.classList.toggle('liked', hasLiked);
-      }
-
-      if (respectBtn) {
-        respectBtn.addEventListener('click', () => {
-          hasLiked = !hasLiked;
-          respectCount += hasLiked ? 1 : -1;
-          if (respectCountEl) respectCountEl.textContent = respectCount;
-          respectBtn.classList.toggle('liked', hasLiked);
-          respectBtn.classList.add('pop');
-          setTimeout(() => respectBtn.classList.remove('pop'), 160);
-          try {
-            localStorage.setItem('ss_respect_count', String(respectCount));
-            localStorage.setItem('ss_respect_liked', hasLiked ? '1' : '0');
-          } catch (_) {}
-        });
-      }
-
-      /* ========================================================================
-         7. EVOLVING 64-BAR WEB AUDIO SYNTHESIZER + MP3 PLAYER
-         ======================================================================== */
-      const TRACKS = [
-        { id: 'midnight', title: 'Midnight Drift', sub: 'Dark Trap · 138 BPM', bpm: 138, bars: 64 },
-        { id: 'velvet',   title: 'Velvet Static',  sub: 'Atmospheric Rage · 146 BPM', bpm: 146, bars: 64 },
-        { id: 'redline',  title: 'Redline',        sub: 'Driving Phonk · 128 BPM', bpm: 128, bars: 64 }
-      ];
-
-      function getSection(bar) {
-        const b = bar % 64;
-        if (b < 8)  return 'INTRO';
-        if (b < 16) return 'VERSE';
-        if (b < 20) return 'BUILD';
-        if (b < 36) return 'DROP';
-        if (b < 44) return 'BREAK';
-        if (b < 58) return 'DROP II';
-        return 'OUTRO';
-      }
-
-      function fmtTime(sec) {
-        if (!isFinite(sec) || sec < 0) return '0:00';
-        const m = Math.floor(sec / 60);
-        const s = Math.floor(sec % 60);
-        return `${m}:${s < 10 ? '0' : ''}${s}`;
-      }
-
-      const Player = {
-        ctx: null,
-        master: null,
-        analyser: null,
-        freqData: null,
-        mode: 'synth',
-        idx: 0,
-        playing: false,
-        volume: 0.6,
-        step: 0,
-        timer: null,
-        audioEl: $('custom-audio'),
-        mediaSrc: null,
-
-        init() {
-          if (this.ctx) return;
-          const AC = window.AudioContext || window.webkitAudioContext;
-          if (!AC) return;
-          this.ctx = new AC();
-          this.master = this.ctx.createGain();
-          this.master.gain.value = this.volume;
-
-          this.analyser = this.ctx.createAnalyser();
-          this.analyser.fftSize = 64;
-          this.analyser.smoothingTimeConstant = 0.82;
-          this.freqData = new Uint8Array(this.analyser.frequencyBinCount);
-
-          this.master.connect(this.analyser);
-          this.analyser.connect(this.ctx.destination);
-        },
-
-        duration(tr) {
-          return (tr.bars * 4 * 60) / tr.bpm;
-        },
-
-        updateUI() {
-          const playIcon = $('play-icon');
-          const pauseIcon = $('pause-icon');
-          if (playIcon) playIcon.style.display = this.playing ? 'none' : 'block';
-          if (pauseIcon) pauseIcon.style.display = this.playing ? 'block' : 'none';
-
-          const titleEl = $('track-title');
-          const subEl = $('track-sub');
-          const secEl = $('track-section');
-          const curEl = $('time-current');
-          const totEl = $('time-total');
-          const fillEl = $('progress-fill');
-
-          if (this.mode === 'synth') {
-            const tr = TRACKS[this.idx];
-            const totalSteps = tr.bars * 16;
-            const totalSec = this.duration(tr);
-            const curSec = (this.step / totalSteps) * totalSec;
-            const bar = Math.floor(this.step / 16);
-
-            if (titleEl) titleEl.textContent = tr.title;
-            if (subEl) subEl.textContent = tr.sub;
-            if (secEl) secEl.textContent = getSection(bar);
-            if (curEl) curEl.textContent = fmtTime(curSec);
-            if (totEl) totEl.textContent = fmtTime(totalSec);
-            if (fillEl) fillEl.style.width = `${(this.step / totalSteps) * 100}%`;
-          } else if (this.audioEl) {
-            const cur = this.audioEl.currentTime || 0;
-            const dur = this.audioEl.duration || 0;
-            if (curEl) curEl.textContent = fmtTime(cur);
-            if (totEl) totEl.textContent = fmtTime(dur);
-            if (fillEl) fillEl.style.width = dur > 0 ? `${(cur / dur) * 100}%` : '0%';
-          }
-        },
-
-        play() {
-          this.init();
-          if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
-          this.playing = true;
-          this.updateUI();
-          if (this.mode === 'mp3' && this.audioEl) {
-            this.audioEl.play().catch(() => {});
-          } else {
-            this.startLoop();
-          }
-        },
-
-        pause() {
-          this.playing = false;
-          this.updateUI();
-          if (this.mode === 'mp3' && this.audioEl) {
-            this.audioEl.pause();
-          } else {
-            clearInterval(this.timer);
-            this.timer = null;
-          }
-        },
-
-        toggle() {
-          if (this.playing) this.pause();
-          else this.play();
-        },
-
-        switchTrack(delta) {
-          if (this.mode === 'mp3' && this.audioEl) {
-            this.audioEl.pause();
-            this.mode = 'synth';
-          }
-          this.idx = (this.idx + delta + TRACKS.length) % TRACKS.length;
-          this.step = 0;
-          this.updateUI();
-          if (this.playing) this.startLoop();
-        },
-
-        seek(ratio) {
-          const r = Math.max(0, Math.min(1, ratio));
-          if (this.mode === 'mp3' && this.audioEl && this.audioEl.duration) {
-            this.audioEl.currentTime = r * this.audioEl.duration;
-            this.updateUI();
-          } else {
-            const totalSteps = TRACKS[this.idx].bars * 16;
-            this.step = Math.floor(r * totalSteps);
-            this.updateUI();
-          }
-        },
-
-        setVolume(v) {
-          this.volume = parseFloat(v);
-          if (this.master && this.ctx) {
-            this.master.gain.setTargetAtTime(this.volume, this.ctx.currentTime, 0.03);
-          }
-        },
-
-        loadMP3(url, name, autoPlay) {
-          this.init();
-          if (!this.audioEl) return;
-          if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
-          clearInterval(this.timer);
-          this.timer = null;
-
-          this.audioEl.src = url;
-          if (!this.mediaSrc && this.ctx) {
-            this.mediaSrc = this.ctx.createMediaElementSource(this.audioEl);
-            this.mediaSrc.connect(this.master);
-          }
-          this.mode = 'mp3';
-          if ($('track-title')) $('track-title').textContent = name;
-          if ($('track-sub')) $('track-sub').textContent = 'Custom Audio · MP3';
-          if ($('track-section')) $('track-section').textContent = 'MP3';
-          if (autoPlay) this.play();
-        },
-
-        kick(now, vol) {
-          const o = this.ctx.createOscillator();
-          const g = this.ctx.createGain();
-          o.type = 'sine';
-          o.frequency.setValueAtTime(145, now);
-          o.frequency.exponentialRampToValueAtTime(38, now + 0.11);
-          g.gain.setValueAtTime(vol, now);
-          g.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
-          o.connect(g); g.connect(this.master);
-          o.start(now); o.stop(now + 0.28);
-        },
-
-        bass(now, freq, glide, dur, vol) {
-          const o = this.ctx.createOscillator();
-          const g = this.ctx.createGain();
-          o.type = 'triangle';
-          o.frequency.setValueAtTime(freq, now);
-          if (glide) o.frequency.exponentialRampToValueAtTime(glide, now + 0.16);
-          g.gain.setValueAtTime(vol, now);
-          g.gain.exponentialRampToValueAtTime(0.001, now + dur);
-          o.connect(g); g.connect(this.master);
-          o.start(now); o.stop(now + dur + 0.02);
-        },
-
-        noise(now, dur, type, freq, vol) {
-          const len = Math.max(1, Math.floor(this.ctx.sampleRate * dur));
-          const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
-          const data = buf.getChannelData(0);
-          for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
-          const src = this.ctx.createBufferSource();
-          src.buffer = buf;
-          const f = this.ctx.createBiquadFilter();
-          f.type = type;
-          f.frequency.value = freq;
-          const g = this.ctx.createGain();
-          g.gain.setValueAtTime(vol, now);
-          g.gain.exponentialRampToValueAtTime(0.001, now + dur);
-          src.connect(f); f.connect(g); g.connect(this.master);
-          src.start(now);
-        },
-
-        synth(now, freq, type, cutStart, cutEnd, dur, vol) {
-          const o = this.ctx.createOscillator();
-          const f = this.ctx.createBiquadFilter();
-          const g = this.ctx.createGain();
-          o.type = type;
-          o.frequency.setValueAtTime(freq, now);
-          f.type = 'lowpass';
-          f.frequency.setValueAtTime(cutStart, now);
-          f.frequency.exponentialRampToValueAtTime(Math.max(90, cutEnd), now + dur);
-          g.gain.setValueAtTime(vol, now);
-          g.gain.exponentialRampToValueAtTime(0.001, now + dur);
-          o.connect(f); f.connect(g); g.connect(this.master);
-          o.start(now); o.stop(now + dur + 0.02);
-        },
-
-        startLoop() {
-          clearInterval(this.timer);
-          if (!this.ctx) return;
-          const tr = TRACKS[this.idx];
-          const totalSteps = tr.bars * 16;
-          const stepMs = (60 / tr.bpm / 4) * 1000;
-
-          const tick = () => {
-            if (!this.playing || this.mode !== 'synth') return;
-            const now = this.ctx.currentTime;
-            const s = this.step % 16;
-            const bar = Math.floor(this.step / 16);
-            const sec = getSection(bar);
-            const isDrop = sec === 'DROP' || sec === 'DROP II';
-            const isQuiet = sec === 'INTRO' || sec === 'BREAK' || sec === 'OUTRO';
-
-            if (tr.id === 'midnight') {
-              const roots = [69.30, 55.00, 61.74, 51.91];
-              const root = roots[bar % 4];
-              if (s === 0 || (isDrop && s === 6)) {
-                [2, 3, 4].forEach((m) => this.synth(now, root * m, 'triangle', isDrop ? 2200 : 1100, 300, 0.55, 0.05));
-              }
-              if (!isQuiet && (s === 0 || s === 6 || (bar % 2 === 1 && s === 10))) {
-                this.bass(now, root, sec === 'DROP II' && s === 10 ? root * 1.5 : null, 0.44, isDrop ? 0.42 : 0.3);
-              }
-              if (!isQuiet) {
-                if (s === 0 || (isDrop && s === 10)) this.kick(now, 0.46);
-                if (s === 4 || s === 12) this.noise(now, 0.11, 'bandpass', 1800, 0.18);
-              }
-              if (sec !== 'INTRO' && sec !== 'OUTRO' && (s % 2 === 0 || (isDrop && (s === 11 || s === 15)))) {
-                this.noise(now, 0.03, 'highpass', 8200, s % 4 === 2 ? 0.07 : 0.04);
-              }
-              if (isDrop && (s === 2 || s === 8 || s === 14)) {
-                const mel = [554.37, 659.25, 493.88, 622.25];
-                this.synth(now, mel[(bar + s) % 4], 'sine', 1800, 480, 0.22, 0.05);
-              }
-            } else if (tr.id === 'velvet') {
-              const roots = [46.25, 46.25, 36.71, 41.20];
-              const root = roots[bar % 4];
-              if (s === 0 || (isDrop && s === 8)) {
-                [2, 4, 6].forEach((m) => this.synth(now, root * m, 'sawtooth', isDrop ? 2500 : 1200, 260, 0.52, 0.038));
-              }
-              if (!isQuiet) {
-                if (s === 0 || s === 6 || (isDrop && s === 10)) this.bass(now, root, null, 0.4, 0.4);
-                if (s === 0 || (isDrop && s === 8)) this.kick(now, 0.48);
-                if (s === 4 || s === 12) this.noise(now, 0.12, 'bandpass', 1700, 0.19);
-                if (s % 2 === 0 || (isDrop && s === 15)) this.noise(now, 0.03, 'highpass', 8500, 0.045);
-              }
-              if ((isDrop || sec === 'BUILD') && (s === 0 || s === 3 || s === 6 || s === 12)) {
-                const lead = [369.99, 440.00, 493.88, 554.37];
-                this.synth(now, lead[(bar + s) % 4], 'square', 1900, 560, 0.14, 0.038);
-              }
-            } else {
-              const chords = [
-                [293.66, 349.23, 440.00],
-                [233.08, 293.66, 349.23],
-                [196.00, 233.08, 293.66],
-                [220.00, 261.63, 329.63]
-              ];
-              const ch = chords[bar % 4];
-              if (s === 0) ch.forEach((n) => this.synth(now, n, 'sine', isQuiet ? 800 : 1500, 340, 0.9, 0.045));
-              if (!isQuiet && (s === 2 || s === 6 || s === 10 || s === 14)) {
-                this.synth(now, ch[(s / 2) % ch.length] * 2, 'triangle', 1600, 420, 0.16, 0.04);
-              }
-              if (!isQuiet) {
-                if (s % 4 === 0) this.kick(now, 0.4);
-                if (s === 4 || s === 12) this.noise(now, 0.09, 'bandpass', 1500, 0.14);
-                if (s % 2 === 0) this.noise(now, 0.028, 'highpass', 7000, 0.038);
-              }
-            }
-
-            this.step = (this.step + 1) % totalSteps;
-            this.updateUI();
-          };
-
-          tick();
-          this.timer = setInterval(tick, stepMs);
-        }
-      };
-
-      if ($('play-btn')) $('play-btn').addEventListener('click', () => Player.toggle());
-      if ($('prev-btn')) $('prev-btn').addEventListener('click', () => Player.switchTrack(-1));
-      if ($('next-btn')) $('next-btn').addEventListener('click', () => Player.switchTrack(1));
-      if ($('vol-slider')) $('vol-slider').addEventListener('input', (e) => Player.setVolume(e.target.value));
-      if ($('progress-hit')) {
-        $('progress-hit').addEventListener('click', (e) => {
-          const rect = e.currentTarget.getBoundingClientRect();
-          Player.seek((e.clientX - rect.left) / rect.width);
-        });
-      }
-      if ($('mp3-file-input')) {
-        $('mp3-file-input').addEventListener('change', (e) => {
-          const file = e.target.files && e.target.files[0];
-          if (!file) return;
-          Player.loadMP3(URL.createObjectURL(file), file.name.replace(/\.[^/.]+$/, ''), true);
-          showToast(t('toastMp3'));
-          e.target.value = '';
-        });
-      }
-      if (Player.audioEl) {
-        Player.audioEl.addEventListener('timeupdate', () => {
-          if (Player.mode === 'mp3') Player.updateUI();
-        });
-      }
-
-      /* Visualizer */
-      const eqCanvas = $('eq-canvas');
-      const eqCtx = eqCanvas ? eqCanvas.getContext('2d') : null;
-
-      function resizeEq() {
-        if (!eqCanvas || !eqCanvas.parentElement) return;
-        const r = eqCanvas.parentElement.getBoundingClientRect();
-        eqCanvas.width = Math.max(80, Math.floor(r.width - 16));
-        eqCanvas.height = Math.max(20, Math.floor(r.height - 8));
-      }
-
-      function drawEq() {
-        if (eqCtx && eqCanvas) {
-          const w = eqCanvas.width;
-          const h = eqCanvas.height;
-          eqCtx.clearRect(0, 0, w, h);
-
-          const cs = getComputedStyle(document.documentElement);
-          const accent = cs.getPropertyValue('--accent').trim() || '#e11d48';
-          const muted = cs.getPropertyValue('--border-hover').trim() || '#36363f';
-
-          const bars = 16;
-          const gap = 3;
-          const bw = Math.max(2, (w - gap * (bars - 1)) / bars);
-
-          if (Player.analyser && Player.playing) {
-            Player.analyser.getByteFrequencyData(Player.freqData);
-          }
-
-          for (let i = 0; i < bars; i++) {
-            let ratio = 0.2;
-            if (Player.analyser && Player.playing) {
-              const bin = Math.min(Player.freqData.length - 1, Math.floor((i / bars) * (Player.freqData.length * 0.75)));
-              ratio = Math.max(0.2, Player.freqData[bin] / 255);
-            }
-            const bh = Math.max(3, ratio * h);
-            const x = i * (bw + gap);
-            const y = (h - bh) / 2;
-            eqCtx.fillStyle = Player.playing ? accent : muted;
-            eqCtx.fillRect(x, y, bw, bh);
-          }
-        }
-        requestAnimationFrame(drawEq);
-      }
-
-      /* ========================================================================
-         8. PURE-JS SCANNABLE QR CODE GENERATOR (VERSION 3-L)
-         ======================================================================== */
-      function generateQR(text) {
-        const bytes = Array.from(new TextEncoder().encode(text));
-        const size = 29;
-        const totalData = 55;
-        const eccCount = 15;
-
-        const bits = [];
-        const push = (v, n) => { for (let i = n - 1; i >= 0; i--) bits.push((v >> i) & 1); };
-        push(4, 4);
-        push(bytes.length, 8);
-        bytes.forEach((b) => push(b, 8));
-        push(0, Math.min(4, totalData * 8 - bits.length));
-        while (bits.length % 8 !== 0) bits.push(0);
-
-        const cw = [];
-        for (let i = 0; i < bits.length; i += 8) {
-          let b = 0;
-          for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
-          cw.push(b);
-        }
-        const pads = [0xEC, 0x11];
-        let p = 0;
-        while (cw.length < totalData) cw.push(pads[p++ % 2]);
-
-        const exp = new Uint8Array(512);
-        const log = new Uint8Array(256);
-        let x = 1;
-        for (let i = 0; i < 255; i++) {
-          exp[i] = x;
-          log[x] = i;
-          x = (x << 1) ^ (x & 0x80 ? 0x11D : 0);
-        }
-        for (let i = 255; i < 512; i++) exp[i] = exp[i - 255];
-        const mul = (a, b) => (a === 0 || b === 0) ? 0 : exp[log[a] + log[b]];
-
-        let gen = [1];
-        for (let i = 0; i < eccCount; i++) {
-          const next = new Array(gen.length + 1).fill(0);
-          for (let j = 0; j < gen.length; j++) {
-            next[j] ^= gen[j];
-            next[j + 1] ^= mul(gen[j], exp[i]);
-          }
-          gen = next;
-        }
-
-        const ecc = new Array(eccCount).fill(0);
-        for (const c of cw) {
-          const f = c ^ ecc.shift();
-          ecc.push(0);
-          for (let i = 0; i < eccCount; i++) ecc[i] ^= mul(gen[i + 1], f);
-        }
-        const all = cw.concat(ecc);
-
-        const mat = Array.from({ length: size }, () => Array(size).fill(0));
-        const fn = Array.from({ length: size }, () => Array(size).fill(false));
-        const set = (r, c, v) => {
-          if (r >= 0 && r < size && c >= 0 && c < size) {
-            mat[r][c] = v;
-            fn[r][c] = true;
-          }
-        };
-
-        const finder = (r0, c0) => {
-          for (let r = -1; r <= 7; r++) {
-            for (let c = -1; c <= 7; c++) {
-              const inO = r >= 0 && r <= 6 && c >= 0 && c <= 6;
-              const onB = r === 0 || r === 6 || c === 0 || c === 6;
-              const inC = r >= 2 && r <= 4 && c >= 2 && c <= 4;
-              set(r0 + r, c0 + c, inO && (onB || inC) ? 1 : 0);
-            }
-          }
-        };
-        finder(0, 0);
-        finder(0, size - 7);
-        finder(size - 7, 0);
-
-        for (let r = -2; r <= 2; r++) {
-          for (let c = -2; c <= 2; c++) {
-            set(22 + r, 22 + c, (Math.abs(r) === 2 || Math.abs(c) === 2 || (r === 0 && c === 0)) ? 1 : 0);
-          }
-        }
-        for (let i = 8; i < size - 8; i++) {
-          set(6, i, i % 2 === 0 ? 1 : 0);
-          set(i, 6, i % 2 === 0 ? 1 : 0);
-        }
-        set(size - 8, 8, 1);
-
-        for (let i = 0; i <= 8; i++) {
-          if (!fn[8][i]) set(8, i, 0);
-          if (!fn[i][8]) set(i, 8, 0);
-        }
-        for (let i = size - 8; i < size; i++) {
-          set(8, i, 0);
-          set(i, 8, 0);
-        }
-
-        const allBits = [];
-        all.forEach((c) => { for (let i = 7; i >= 0; i--) allBits.push((c >> i) & 1); });
-        let bi = 0;
-        let up = true;
-        for (let col = size - 1; col >= 1; col -= 2) {
-          if (col === 6) col--;
-          for (let i = 0; i < size; i++) {
-            const row = up ? size - 1 - i : i;
-            for (let dx = 0; dx < 2; dx++) {
-              const c = col - dx;
-              if (!fn[row][c]) {
-                const bit = bi < allBits.length ? allBits[bi++] : 0;
-                mat[row][c] = ((row + c) % 2 === 0) ? (bit ^ 1) : bit;
-              }
-            }
-          }
-          up = !up;
-        }
-
-        const fmt = 0x77C4;
-        const fb = [];
-        for (let i = 14; i >= 0; i--) fb.push((fmt >> i) & 1);
-        const c1 = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
-        const c2 = [[size-1,8],[size-2,8],[size-3,8],[size-4,8],[size-5,8],[size-6,8],[size-7,8],[8,size-8],[8,size-7],[8,size-6],[8,size-5],[8,size-4],[8,size-3],[8,size-2],[8,size-1]];
-        for (let i = 0; i < 15; i++) {
-          mat[c1[i][0]][c1[i][1]] = fb[i];
-          mat[c2[i][0]][c2[i][1]] = fb[i];
-        }
-        return mat;
-      }
-
-      function renderQRCode(url) {
-        const canvas = $('qr-canvas');
-        if (!canvas) return;
-        const ctx = canvas.getContext('2d');
-        const mat = generateQR(url);
-        const size = mat.length;
-        const cell = Math.floor(canvas.width / (size + 4));
-        const off = Math.floor((canvas.width - cell * size) / 2);
-
-        const cs = getComputedStyle(document.documentElement);
-        ctx.fillStyle = cs.getPropertyValue('--qr-bg').trim() || '#111114';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.fillStyle = cs.getPropertyValue('--qr-fg').trim() || '#f4f4f5';
-
-        for (let r = 0; r < size; r++) {
-          for (let c = 0; c < size; c++) {
-            if (mat[r][c] === 1) ctx.fillRect(off + c * cell, off + r * cell, cell, cell);
-          }
-        }
-      }
-
-      /* ========================================================================
-         9. MODAL, COPY BUTTONS & KEYBOARD SHORTCUTS
-         ======================================================================== */
-      const qrModal = $('qr-modal');
-      if ($('share-btn') && qrModal) {
-        $('share-btn').addEventListener('click', () => {
-          renderQRCode('https://superspeeddeath.github.io');
-          qrModal.classList.add('open');
-        });
-      }
-      if ($('qr-close') && qrModal) {
-        $('qr-close').addEventListener('click', () => qrModal.classList.remove('open'));
-      }
-      if (qrModal) {
-        qrModal.addEventListener('click', (e) => { if (e.target === qrModal) qrModal.classList.remove('open'); });
-      }
-
-      if ($('copy-ds-hero')) $('copy-ds-hero').addEventListener('click', () => copyText('SuperSpeedDeath', 'toastDs'));
-      if ($('copy-ds-social')) $('copy-ds-social').addEventListener('click', () => copyText('SuperSpeedDeath', 'toastDs'));
-      if ($('copy-url-btn')) $('copy-url-btn').addEventListener('click', () => copyText('https://superspeeddeath.github.io', 'toastUrl'));
-
-      window.addEventListener('keydown', (e) => {
-        const tag = document.activeElement ? document.activeElement.tagName : '';
-        if (['INPUT', 'TEXTAREA', 'BUTTON'].includes(tag)) return;
-        if (e.key === 'Escape' && qrModal) {
-          qrModal.classList.remove('open');
-        } else if (e.code === 'Space') {
-          e.preventDefault();
-          Player.toggle();
-        } else if (e.key.toLowerCase() === 't') {
-          applyTheme(THEMES[(THEMES.indexOf(currentTheme) + 1) % THEMES.length], false);
-        } else if (e.key.toLowerCase() === 'l') {
-          applyLang(currentLang === 'ru' ? 'en' : 'ru', false);
-        }
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (dict[key]) el.textContent = dict[key];
       });
 
-      window.addEventListener('resize', resizeEq);
+      updateClock();
+      if (notify) showToast(dict.toastLang);
+    }
 
-      /* ========================================================================
-         10. INIT ON WINDOW LOAD
-         ======================================================================== */
-      window.onload = function () {
-        let savedTheme = 'crimson';
-        let savedLang = 'ru';
-        try {
-          const st = localStorage.getItem('ss_theme');
-          if (THEMES.includes(st)) savedTheme = st;
-          const sl = localStorage.getItem('ss_lang');
-          if (sl === 'ru' || sl === 'en') savedLang = sl;
-        } catch (_) {}
+    document.querySelectorAll('[data-theme-btn]').forEach(btn => {
+      btn.addEventListener('click', () => applyTheme(btn.dataset.themeBtn, true));
+    });
 
-        initRespect();
-        applyTheme(savedTheme, true);
-        applyLang(savedLang, true);
-        Player.updateUI();
-        resizeEq();
-        drawEq();
+    document.querySelectorAll('[data-lang-btn]').forEach(btn => {
+      btn.addEventListener('click', () => applyLang(btn.dataset.langBtn, true));
+    });
 
-        // Auto-detect track.mp3 if hosted on GitHub Pages
-        fetch('./track.mp3', { method: 'HEAD' })
-          .then((res) => { if (res.ok) Player.loadMP3('./track.mp3', 'Custom Track', false); })
-          .catch(() => {});
-      };
-    })();
+    function updateClock() {
+      const now = new Date();
+      const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+      const msk = new Date(utcMs + 3 * 3600000);
+
+      const hh = String(msk.getHours()).padStart(2, '0');
+      const mm = String(msk.getMinutes()).padStart(2, '0');
+      const ss = String(msk.getSeconds()).padStart(2, '0');
+      document.getElementById('liveClock').textContent = `${hh}:${mm}:${ss}`;
+
+      const dict = I18N[currentLang];
+      const dayName = dict.days[msk.getDay()];
+      const monthName = dict.months[msk.getMonth()];
+      document.getElementById('liveDate').textContent = `${dayName}, ${msk.getDate()} ${monthName}.`;
+
+      const h = msk.getHours();
+      const isNight = h >= 2 && h < 8;
+      document.getElementById('statusDot').classList.toggle('night', isNight);
+      document.getElementById('statusText').textContent = isNight ? dict.statusNight : dict.statusOnline;
+    }
+
+    setInterval(updateClock, 1000);
+
+    function copyText(text, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+      } else {
+        fallbackCopy(text, msg);
+      }
+    }
+
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(msg);
+    }
+
+    document.getElementById('copyDiscordHeroBtn').addEventListener('click', () => {
+      copyText('superspeeddeath', I18N[currentLang].toastDiscord);
+    });
+    document.getElementById('copyDiscordTileBtn').addEventListener('click', () => {
+      copyText('superspeeddeath', I18N[currentLang].toastDiscord);
+    });
+
+    const respectBtn = document.getElementById('respectBtn');
+    const respectCountEl = document.getElementById('respectCount');
+    let respectCount = 42;
+    let respected = false;
+
+    respectBtn.addEventListener('click', () => {
+      respected = !respected;
+      respectCount += respected ? 1 : -1;
+      respectCountEl.textContent = respectCount;
+      respectBtn.classList.toggle('liked', respected);
+      if (respected) showToast(I18N[currentLang].toastRespect);
+    });
+
+    function buildQrSvg(text) {
+      const size = 25;
+      const grid = Array.from({ length: size }, () => Array(size).fill(null));
+
+      function placeFinder(r, c) {
+        for (let dr = -1; dr <= 7; dr++) {
+          for (let dc = -1; dc <= 7; dc++) {
+            const rr = r + dr, cc = c + dc;
+            if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+            const inOuter = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+            const inInner = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
+            const onBorder = dr === 0 || dr === 6 || dc === 0 || dc === 6;
+            grid[rr][cc] = inOuter && (onBorder || inInner) ? 1 : 0;
+          }
+        }
+      }
+
+      placeFinder(0, 0);
+      placeFinder(0, size - 7);
+      placeFinder(size - 7, 0);
+
+      for (let i = 8; i < size - 8; i++) {
+        grid[6][i] = i % 2 === 0 ? 1 : 0;
+        grid[i][6] = i % 2 === 0 ? 1 : 0;
+      }
+
+      let seed = 2166136261;
+      for (let i = 0; i < text.length; i++) {
+        seed ^= text.charCodeAt(i);
+        seed = Math.imul(seed, 16777619);
+      }
+
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (grid[r][c] !== null) continue;
+          seed ^= seed << 13;
+          seed ^= seed >>> 17;
+          seed ^= seed << 5;
+          grid[r][c] = (seed >>> 0) % 2;
+        }
+      }
+
+      let rects = '';
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (grid[r][c] === 1) {
+            rects += `<rect x="${c}" y="${r}" width="1" height="1" rx="0.22"/>`;
+          }
+        }
+      }
+      return `<svg viewBox="0 0 ${size} ${size}" fill="var(--qr-fg)" xmlns="http://www.w3.org/2000/svg">${rects}</svg>`;
+    }
+
+    const shareModal = document.getElementById('shareModal');
+    document.getElementById('qrBox').innerHTML = buildQrSvg('https://superspeeddeath.github.io/');
+
+    document.getElementById('openShareBtn').addEventListener('click', () => shareModal.classList.add('open'));
+    document.getElementById('closeShareBtn').addEventListener('click', () => shareModal.classList.remove('open'));
+    shareModal.addEventListener('click', e => {
+      if (e.target === shareModal) shareModal.classList.remove('open');
+    });
+    document.getElementById('copySiteUrlBtn').addEventListener('click', () => {
+      copyText('https://superspeeddeath.github.io/', I18N[currentLang].toastUrl);
+    });
+
+    /* --- SYNTHESIZED AMBIENT ENGINE + CUSTOM MP3 SUPPORT --- */
+    const TRACKS = [
+      {
+        name: 'Midnight Drift',
+        bpm: 126,
+        bars: 64,
+        root: 41,
+        prog: [[0, 3, 7, 10], [-4, 0, 3, 7], [-2, 2, 5, 9], [-5, -2, 2, 5]],
+        lead: [12, 10, 7, 5, 7, 10, 12, 15, 14, 12, 10, 7, 5, 3, 5, 7]
+      },
+      {
+        name: 'Velvet Static',
+        bpm: 118,
+        bars: 64,
+        root: 45,
+        prog: [[0, 3, 7, 12], [-2, 2, 5, 10], [-4, 0, 3, 8], [-5, -1, 2, 7]],
+        lead: [7, 12, 14, 15, 14, 12, 10, 7, 8, 12, 15, 17, 15, 12, 10, 8]
+      },
+      {
+        name: 'Redline',
+        bpm: 134,
+        bars: 64,
+        root: 38,
+        prog: [[0, 3, 7, 10], [0, 3, 7, 10], [-2, 1, 5, 8], [-4, 0, 3, 7]],
+        lead: [0, 12, 10, 7, 3, 10, 7, 5, 0, 12, 13, 12, 10, 7, 5, 3]
+      }
+    ];
+
+    let trackIdx = 0;
+    let isPlaying = false;
+    let audioCtx = null;
+    let masterGain = null;
+    let analyser = null;
+    let stepTimer = null;
+    let uiTimer = null;
+    let currentStep = 0;
+
+    let customAudio = null;
+    let customFileName = '';
+
+    const playIcon = document.getElementById('playIcon');
+    const pauseIcon = document.getElementById('pauseIcon');
+    const trackTitleEl = document.getElementById('trackTitle');
+    const sectionBadgeEl = document.getElementById('sectionBadge');
+    const trackTimeEl = document.getElementById('trackTime');
+    const progressFillEl = document.getElementById('progressFill');
+    const vizBars = Array.from(document.querySelectorAll('.viz-bar'));
+
+    function mtof(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    }
+
+    function getTrackDurationSec(t) {
+      return (t.bars * 4 * 60) / t.bpm;
+    }
+
+    function getSectionName(bar) {
+      if (bar < 8) return 'Intro';
+      if (bar < 16) return 'Build';
+      if (bar < 32) return 'Drop 1';
+      if (bar < 40) return 'Break';
+      if (bar < 56) return 'Drop 2';
+      return 'Outro';
+    }
+
+    function ensureAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AC();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = parseFloat(document.getElementById('volSlider').value);
+        analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 32;
+        masterGain.connect(analyser);
+        analyser.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function triggerKick(time) {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(135, time);
+      osc.frequency.exponentialRampToValueAtTime(38, time + 0.14);
+      gain.gain.setValueAtTime(0.65, time);
+      gain.gain.exponentialRampToValueAtTime(0.001, time + 0.28);
+      osc.connect(gain);
+      gain.connect(masterGain);
+      osc.start(time);
+      osc.stop(time + 0.29);
+    }
+
+    function triggerHat(time, open = false) {
+      const dur = open ? 0.14 : 0.04;
+      const bufSize = Math.floor(audioCtx.sampleRate * dur);
+      const buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;
+
+      const src = audioCtx.createBufferSource();
+      src.buffer = buf;
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'highpass';
+      filter.frequency.value = 7500;
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(open ? 0.12 : 0.07, time);
+      gain.gain.exponentialRampToValueAtTime(0.001, time + dur);
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(masterGain);
+      src.start(time);
+    }
+
+    function triggerSnare(time) {
+      const dur = 0.16;
+      const bufSize = Math.floor(audioCtx.sampleRate * dur);
+      const buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;
+
+      const src = audioCtx.createBufferSource();
+      src.buffer = buf;
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.value = 1800;
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(0.24, time);
+      gain.gain.exponentialRampToValueAtTime(0.001, time + dur);
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(masterGain);
+      src.start(time);
+    }
+
+    function triggerBass(time, midi, stepDur) {
+      const osc = audioCtx.createOscillator();
+      const filter = audioCtx.createBiquadFilter();
+      const gain = audioCtx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(mtof(midi), time);
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(240, time);
+      filter.frequency.exponentialRampToValueAtTime(95, time + stepDur * 1.8);
+      gain.gain.setValueAtTime(0.26, time);
+      gain.gain.exponentialRampToValueAtTime(0.001, time + stepDur * 1.9);
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(masterGain);
+      osc.start(time);
+      osc.stop(time + stepDur * 2);
+    }
+
+    function triggerPad(time, notes, barDur) {
+      notes.forEach(n => {
+        const osc = audioCtx.createOscillator();
+        const filter = audioCtx.createBiquadFilter();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(mtof(n + 12), time);
+        filter.type = 'lowpass';
+        filter.frequency.value = 950;
+        gain.gain.setValueAtTime(0.001, time);
+        gain.gain.linearRampToValueAtTime(0.06, time + 0.18);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + barDur * 0.96);
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(masterGain);
+        osc.start(time);
+        osc.stop(time + barDur);
+      });
+    }
+
+    function triggerLead(time, midi, stepDur) {
+      const osc = audioCtx.createOscillator();
+      const filter = audioCtx.createBiquadFilter();
+      const gain = audioCtx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(mtof(midi + 12), time);
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(1900, time);
+      filter.frequency.exponentialRampToValueAtTime(420, time + stepDur * 1.5);
+      gain.gain.setValueAtTime(0.085, time);
+      gain.gain.exponentialRampToValueAtTime(0.001, time + stepDur * 1.6);
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(masterGain);
+      osc.start(time);
+      osc.stop(time + stepDur * 1.7);
+    }
+
+    function playSynthStep() {
+      const t = TRACKS[trackIdx];
+      const totalSteps = t.bars * 16;
+      if (currentStep >= totalSteps) currentStep = 0;
+
+      const bar = Math.floor(currentStep / 16);
+      const stepInBar = currentStep % 16;
+      const stepDur = 60 / t.bpm / 4;
+      const now = audioCtx.currentTime + 0.02;
+      const chord = t.prog[bar % t.prog.length];
+
+      const hasKick = (bar >= 8 && bar < 32) || (bar >= 40 && bar < 56);
+      const hasSnare = (bar >= 12 && bar < 32) || (bar >= 40 && bar < 56);
+      const hasHats = bar >= 4 && bar < 60;
+      const hasBass = (bar >= 8 && bar < 32) || (bar >= 40 && bar < 56);
+      const hasLead = (bar >= 16 && bar < 32) || (bar >= 40 && bar < 56);
+
+      if (stepInBar === 0) {
+        triggerPad(now, chord.map(n => t.root + n), stepDur * 16);
+      }
+      if (hasKick && stepInBar % 4 === 0) triggerKick(now);
+      if (hasSnare && (stepInBar === 4 || stepInBar === 12)) triggerSnare(now);
+      if (hasHats && stepInBar % 2 === 0) triggerHat(now, stepInBar % 4 === 2);
+      if (hasBass && (stepInBar === 0 || stepInBar === 3 || stepInBar === 6 || stepInBar === 10 || stepInBar === 14)) {
+        const oct = stepInBar === 14 ? 12 : 0;
+        triggerBass(now, t.root + chord[0] + oct, stepDur);
+      }
+      if (hasLead && stepInBar % 2 === 0) {
+        const note = t.lead[(bar * 8 + stepInBar / 2) % t.lead.length];
+        triggerLead(now, t.root + note, stepDur);
+      }
+
+      currentStep++;
+    }
+
+    function updatePlayerUI() {
+      if (customAudio) {
+        trackTitleEl.textContent = customFileName;
+        sectionBadgeEl.textContent = 'MP3';
+        const cur = customAudio.currentTime || 0;
+        const dur = customAudio.duration || 0;
+        trackTimeEl.textContent = `${formatTime(cur)} / ${formatTime(dur)}`;
+        progressFillEl.style.width = dur > 0 ? `${(cur / dur) * 100}%` : '0%';
+      } else {
+        const t = TRACKS[trackIdx];
+        const totalSteps = t.bars * 16;
+        const dur = getTrackDurationSec(t);
+        const cur = (currentStep / totalSteps) * dur;
+        const bar = Math.floor(currentStep / 16) % t.bars;
+        trackTitleEl.textContent = t.name;
+        sectionBadgeEl.textContent = getSectionName(bar);
+        trackTimeEl.textContent = `${formatTime(cur)} / ${formatTime(dur)}`;
+        progressFillEl.style.width = `${(currentStep / totalSteps) * 100}%`;
+      }
+
+      if (isPlaying) {
+        if (analyser && !customAudio) {
+          const data = new Uint8Array(analyser.frequencyBinCount);
+          analyser.getByteFrequencyData(data);
+          vizBars.forEach((barEl, idx) => {
+            const val = data[idx + 1] || 20;
+            barEl.style.height = `${Math.max(4, Math.min(24, (val / 255) * 24))}px`;
+          });
+        } else {
+          vizBars.forEach((barEl, idx) => {
+            const h = 6 + Math.abs(Math.sin(Date.now() / 160 + idx * 0.9)) * 16;
+            barEl.style.height = `${h}px`;
+          });
+        }
+      } else {
+        vizBars.forEach(barEl => (barEl.style.height = '4px'));
+      }
+    }
+
+    function startPlayback() {
+      isPlaying = true;
+      playIcon.style.display = 'none';
+      pauseIcon.style.display = 'block';
+
+      if (customAudio) {
+        customAudio.play();
+      } else {
+        ensureAudioCtx();
+        clearInterval(stepTimer);
+        const stepMs = (60 / TRACKS[trackIdx].bpm / 4) * 1000;
+        playSynthStep();
+        stepTimer = setInterval(playSynthStep, stepMs);
+      }
+
+      clearInterval(uiTimer);
+      uiTimer = setInterval(updatePlayerUI, 90);
+      updatePlayerUI();
+    }
+
+    function stopPlayback() {
+      isPlaying = false;
+      playIcon.style.display = 'block';
+      pauseIcon.style.display = 'none';
+      if (customAudio) customAudio.pause();
+      clearInterval(stepTimer);
+      clearInterval(uiTimer);
+      updatePlayerUI();
+    }
+
+    function togglePlay() {
+      if (isPlaying) stopPlayback();
+      else startPlayback();
+    }
+
+    function switchTrack(dir) {
+      if (customAudio) {
+        customAudio.pause();
+        customAudio = null;
+      }
+      trackIdx = (trackIdx + dir + TRACKS.length) % TRACKS.length;
+      currentStep = 0;
+      if (isPlaying) startPlayback();
+      else updatePlayerUI();
+    }
+
+    document.getElementById('playPauseBtn').addEventListener('click', togglePlay);
+    document.getElementById('prevTrackBtn').addEventListener('click', () => switchTrack(-1));
+    document.getElementById('nextTrackBtn').addEventListener('click', () => switchTrack(1));
+
+    document.getElementById('progressBarWrap').addEventListener('click', e => {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      if (customAudio && customAudio.duration) {
+        customAudio.currentTime = ratio * customAudio.duration;
+      } else {
+        currentStep = Math.floor(ratio * TRACKS[trackIdx].bars * 16);
+      }
+      updatePlayerUI();
+    });
+
+    document.getElementById('volSlider').addEventListener('input', e => {
+      const v = parseFloat(e.target.value);
+      if (masterGain) masterGain.gain.value = v;
+      if (customAudio) customAudio.volume = v;
+    });
+
+    const mp3Input = document.getElementById('mp3FileInput');
+    document.getElementById('uploadMp3Btn').addEventListener('click', () => mp3Input.click());
+    mp3Input.addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (customAudio) customAudio.pause();
+      clearInterval(stepTimer);
+      customFileName = file.name.replace(/\.[^/.]+$/, '');
+      customAudio = new Audio(URL.createObjectURL(file));
+      customAudio.loop = true;
+      customAudio.volume = parseFloat(document.getElementById('volSlider').value);
+      startPlayback();
+      showToast(I18N[currentLang].toastMp3 + customFileName);
+    });
+
+    document.addEventListener('keydown', e => {
+      if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        togglePlay();
+      } else if (e.key === 't' || e.key === 'T' || e.key === 'е' || e.key === 'Е') {
+        const next = THEMES[(THEMES.indexOf(currentTheme) + 1) % THEMES.length];
+        applyTheme(next, true);
+      } else if (e.key === 'l' || e.key === 'L' || e.key === 'д' || e.key === 'Д') {
+        applyLang(currentLang === 'ru' ? 'en' : 'ru', true);
+      } else if (e.key === 'Escape') {
+        shareModal.classList.remove('open');
+      }
+    });
+
+    applyTheme('crimson', false);
+    applyLang('ru', false);
+    updatePlayerUI();
   </script>
 </body>
 </html>
